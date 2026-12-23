@@ -68,7 +68,7 @@ export class UserDBService {
       // ::
     } catch (errObj) {
       // ::
-      if (errObj.errno === 1062) {
+      if ((errObj as any).errno === 1062) {
         throw {
           gkd: {duplicate: `${commOId} 에서 userId 인 ${userId} 중복이에요`},
           gkdErrCode: 'USERDB_CREATE_USER_DUPLICATE',
@@ -143,7 +143,7 @@ export class UserDBService {
       // ::
     } catch (errObj) {
       // ::
-      if (errObj.errno === 1062) {
+      if ((errObj as any).errno === 1062) {
         throw {
           gkd: {duplicate: `userId 중복이에요`},
           gkdErrCode: 'USERDB_CREATE_USER_ADMIN_DUPLICATE',
@@ -371,7 +371,7 @@ export class UserDBService {
       // ::
     } catch (errObj) {
       // ::
-      if (errObj.errno === 1062) {
+      if ((errObj as any).errno === 1062) {
         throw {
           gkd: {duplicate: `userId 중복이에요`},
           gkdErrCode: 'USERDB_UPDATE_USER_DUPLICATE',
