@@ -1,7 +1,10 @@
 .Template {
   .Body {
     .ClubRecord_Page {
-      height: 100%;
+      flex-shrink: 0;
+
+      min-height: 100%;
+      padding-bottom: 24px;
       width: 100%;
 
       * {
@@ -9,6 +12,7 @@
       }
 
       ._container_page {
+        align-items: flex-start;
         display: flex;
         flex-direction: row;
 
