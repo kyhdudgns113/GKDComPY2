@@ -3,7 +3,7 @@ import {useEffect} from 'react'
 import {useDocumentCallbacksContext} from '@context'
 import {useBoardActions, useBoardStates, useAppDispatch} from '@store'
 
-import {BoardListPart} from '../../Board'
+import {BoardListPart} from '../parts'
 
 import type {FC} from 'react'
 import type {DivCommonProps} from '@prop'
@@ -29,12 +29,7 @@ export const ClubDocSubPage: FC<ClubDocSubPageProps> = ({club, className, style,
 
   return (
     <div className={`ClubDoc_SubPage ${className || ''}`} style={style} {...props}>
-      <BoardListPart
-        title={`${club.clubName} 게시판`}
-        postArr={postArr}
-        writePath={`/client/club/discuss/${club.clubOId}/write`}
-        readPath={postOId => `/client/club/discuss/${club.clubOId}/post/${postOId}`}
-      />
+      <BoardListPart title={`${club.clubName} 게시판`} postArr={postArr} />
     </div>
   )
 }

@@ -1,0 +1,22 @@
+@use '../../../../base/styles/values.scss' as v;
+
+.PostContents_Part {
+  ._contents_post {
+    min-height: 200px;
+
+    ul {
+      list-style: disc;
+      padding-left: 18px;
+    }
+
+    img,
+    pre,
+    code {
+      display: none;
+    }
+  }
+
+  ._empty_post {
+    color: v.$SAKURA_BORDER;
+  }
+}

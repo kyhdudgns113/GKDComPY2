@@ -6,10 +6,13 @@ import {AUTH_SILVER} from '@secret'
 import {useCommunityStates} from '@store'
 
 import type {FC, FormEvent} from 'react'
+import type {DivCommonProps} from '@prop'
 
-import './Board.scss'
+import './BoardWritePage.scss'
 
-export const BoardWritePage: FC = () => {
+type BoardWritePageProps = DivCommonProps & {}
+
+export const BoardWritePage: FC<BoardWritePageProps> = ({className, style, ...props}) => {
   const {clubOId} = useParams()
   const {commAuth} = useAuthStatesContext()
   const {community} = useCommunityStates()
@@ -56,7 +59,7 @@ export const BoardWritePage: FC = () => {
   )
 
   return (
-    <div className="Board_WritePage ClientPages">
+    <div className={`Board_WritePage ClientPages ${className || ''}`} style={style} {...props}>
       <form className="_form_board" onSubmit={onSubmit}>
         <p className="_title_board">글쓰기</p>
         <input

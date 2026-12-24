@@ -6,10 +6,13 @@ import {AUTH_SILVER} from '@secret'
 import {useBoardStates} from '@store'
 
 import type {FC, FormEvent} from 'react'
+import type {DivCommonProps} from '@prop'
 
-import './Board.scss'
+import './BoardEditPage.scss'
 
-export const BoardEditPage: FC = () => {
+type BoardEditPageProps = DivCommonProps & {}
+
+export const BoardEditPage: FC<BoardEditPageProps> = ({className, style, ...props}) => {
   const {clubOId, postOId} = useParams()
   const {commAuth} = useAuthStatesContext()
   const {selectedPost} = useBoardStates()
@@ -70,7 +73,7 @@ export const BoardEditPage: FC = () => {
   )
 
   return (
-    <div className="Board_EditPage ClientPages">
+    <div className={`Board_EditPage ClientPages ${className || ''}`} style={style} {...props}>
       <form className="_form_board" onSubmit={onSubmit}>
         <p className="_title_board">글 수정</p>
         <input

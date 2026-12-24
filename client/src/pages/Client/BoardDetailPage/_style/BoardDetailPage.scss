@@ -1,0 +1,16 @@
+@use '../../../../base/styles/values.scss' as v;
+
+.Board_DetailPage {
+  color: v.$SAKURA_TEXT;
+
+  ._container_detail {
+    border: 4px solid v.$SAKURA_BORDER;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 16px;
+    width: 700px;
+  }
+}
