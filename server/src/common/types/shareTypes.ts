@@ -13,6 +13,7 @@ export type ChatType = {
   content: string
   date: Date
   userId: string
+  userName: string | null
   userOId: string
 }
 

@@ -21,11 +21,16 @@ export class ChatDBService {
       const param = [chatIdx, chatRoomOId, date, userId, userOId, content]
       await connection.execute(query, param)
 
+      const queryUserName = 'SELECT userName FROM users WHERE userOId = ?'
+      const [userRows] = await connection.execute<RowDataPacket[]>(queryUserName, [userOId])
+      const userName = userRows[0]?.userName ?? null
+
       const chat: T.ChatType = {
         chatIdx,
         chatRoomOId,
         date,
         userId,
+        userName,
         userOId,
         content
       }
@@ -98,8 +103,10 @@ export class ChatDBService {
             c.date, 
             c.userId, 
             c.userOId, 
-            c.content 
+            c.content,
+            u.userName
           FROM chats c
+          LEFT JOIN users u ON u.userOId = c.userOId
           WHERE c.chatRoomOId = ? 
           ORDER BY c.chatIdx DESC 
           LIMIT 10
@@ -114,8 +121,10 @@ export class ChatDBService {
             c.date, 
             c.userId, 
             c.userOId, 
-            c.content 
+            c.content,
+            u.userName
           FROM chats c
+          LEFT JOIN users u ON u.userOId = c.userOId
           WHERE c.chatRoomOId = ? AND c.chatIdx < ? 
           ORDER BY c.chatIdx DESC 
           LIMIT 10
@@ -142,6 +151,7 @@ export class ChatDBService {
         content: row.content,
         date: row.date,
         userId: row.userId,
+        userName: row.userName ?? null,
         userOId: row.userOId
       })) as T.ChatType[]
 

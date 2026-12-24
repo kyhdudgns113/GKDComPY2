@@ -68,7 +68,8 @@ export const NULL_USER = () => {
     commAuth: AUTH_NORMAL,
     commOId: '',
     userOId: '',
-    userId: ''
+    userId: '',
+    userName: null
   }
   return ret
 }

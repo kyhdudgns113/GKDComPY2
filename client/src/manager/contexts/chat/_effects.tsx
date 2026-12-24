@@ -68,6 +68,7 @@ export const ChatEffectsProvider: FC<PropsWithChildren> = ({children}) => {
           content: payload.content,
           date: new Date(payload.date),
           userId: payload.userId,
+          userName: payload.userName,
           userOId: payload.userOId
         }
         dispatch(pushChatQueue(chatBlock))

@@ -5,6 +5,10 @@ import * as DTO from '@dto'
 import * as HTTP from '@httpDataType'
 import * as T from '@type'
 
+const sortUserArrByUserName = (userArr: T.UserType[]) => {
+  return [...userArr].sort((a, b) => (a.userName || a.userId).localeCompare(b.userName || b.userId))
+}
+
 @Injectable()
 export class ClientCommPortService {
   constructor(private readonly dbHubService: DBHubService) {}
@@ -100,7 +104,7 @@ export class ClientCommPortService {
       const {userArr} = await this.dbHubService.readUserArrByCommOId(where, commOId)
 
       // 4. 리턴턴 뙇!!
-      return {userArr}
+      return {userArr: sortUserArrByUserName(userArr)}
       // ::
     } catch (errObj) {
       // ::
@@ -193,7 +197,7 @@ export class ClientCommPortService {
       const {userArr} = await this.dbHubService.readUserArrByCommOId(where, community.commOId)
 
       // 4. 리턴턴 뙇!!
-      return {userArr}
+      return {userArr: sortUserArrByUserName(userArr)}
       // ::
     } catch (errObj) {
       // ::
@@ -265,7 +269,7 @@ export class ClientCommPortService {
       const {club: subClub} = await this.dbHubService.readClubByClubOId(where, community.subClubOId)
 
       // 8. 리턴 뙇!!
-      return {banClub, clubArr, community, commMemberArr, subClub, userArr}
+      return {banClub, clubArr, community, commMemberArr, subClub, userArr: sortUserArrByUserName(userArr)}
       // ::
     } catch (errObj) {
       // ::

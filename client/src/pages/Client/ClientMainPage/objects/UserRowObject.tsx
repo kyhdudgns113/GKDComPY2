@@ -21,7 +21,7 @@ export const UserRowObject: FC<UserRowObjectProps> = ({user, className, style, .
       e.stopPropagation()
 
       if (commAuth < AUTH_GOLD && userOId !== user.userOId) {
-        alert(`${user.userId} 님은 고생하시는 운영진입니다.`)
+        alert(`${user.userName || user.userId} 님은 고생하시는 운영진입니다.`)
         return
       }
 
@@ -38,7 +38,7 @@ export const UserRowObject: FC<UserRowObjectProps> = ({user, className, style, .
       style={style}
       {...props} // ::
     >
-      <p className="_title_object">{user.userId}</p>
+      <p className="_title_object">{user.userName || user.userId}</p>
     </div>
   )
 }

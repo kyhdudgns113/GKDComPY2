@@ -13,6 +13,7 @@ export type ChatType = {
   content: string
   date: Date
   userId: string
+  userName: string | null
   userOId: string
 }
 
@@ -113,6 +114,7 @@ export type UserType = {
   commOId: string
   userOId: string
   userId: string
+  userName: string | null
 }
 
 export type WeekRowType = {
