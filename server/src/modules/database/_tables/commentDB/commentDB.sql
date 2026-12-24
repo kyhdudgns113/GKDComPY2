@@ -10,7 +10,7 @@ CREATE TABLE comments (
 
   createdAt DATETIME NOT NULL,
   updatedAt DATETIME NOT NULL,
-  isEdited TINYINT(1) NOT NULL DEFAULT 0,
+  isEdited TINYINT NOT NULL DEFAULT 0,
 
   CONSTRAINT fk_comments_postOId
     FOREIGN KEY (postOId)

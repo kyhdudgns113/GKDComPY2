@@ -264,7 +264,7 @@ CREATE TABLE dailyRecords (
   CONSTRAINT fk_dailyRecords_rowMemName
     FOREIGN KEY (weekOId, rowMemName)
     REFERENCES rowMemberInfos (weekOId, rowMemName)
-    ON UPDATE CASCADE
+    ON UPDATE CASCADE,
 
   CONSTRAINT unique_dailyRecords_rowMemName_dateVal UNIQUE (rowMemName, dateVal, weekOId)
 
@@ -316,7 +316,7 @@ CREATE TABLE comments (
 
   createdAt DATETIME NOT NULL,
   updatedAt DATETIME NOT NULL,
-  isEdited TINYINT(1) NOT NULL DEFAULT 0,
+  isEdited TINYINT NOT NULL DEFAULT 0,
 
   CONSTRAINT fk_comments_postOId
     FOREIGN KEY (postOId)
