@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import {useParams} from 'react-router-dom'
 
 import {useDocumentCallbacksContext} from '@context'
@@ -15,6 +15,14 @@ export const CommentWritePart: FC<CommentWritePartProps> = ({className, style, .
   const {loadPost, createComment} = useDocumentCallbacksContext()
 
   const [commentContents, setCommentContents] = useState('')
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+
+  useEffect(() => {
+    const el = textareaRef.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${Math.max(el.scrollHeight, 60)}px`
+  }, [commentContents])
 
   const onSubmitComment = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -40,6 +48,7 @@ export const CommentWritePart: FC<CommentWritePartProps> = ({className, style, .
           maxLength={200}
           onChange={e => setCommentContents(e.currentTarget.value)}
           placeholder="댓글"
+          ref={textareaRef}
           value={commentContents}
         />
         <button type="submit">댓글 작성</button>
