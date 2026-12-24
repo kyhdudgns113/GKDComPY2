@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import {useParams} from 'react-router-dom'
 
 import {useDocumentCallbacksContext} from '@context'
@@ -19,6 +19,14 @@ export const CommentEditModule: FC<CommentEditModuleProps> = ({comment, onSaved,
   const {loadPost, modifyComment} = useDocumentCallbacksContext()
 
   const [editingContents, setEditingContents] = useState(comment.contents)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+
+  useEffect(() => {
+    const el = textareaRef.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${Math.max(el.scrollHeight, 60)}px`
+  }, [editingContents])
 
   const onClickSave = useCallback(() => {
     modifyComment(comment.commentOId, editingContents).then(next => {
@@ -30,7 +38,12 @@ export const CommentEditModule: FC<CommentEditModuleProps> = ({comment, onSaved,
 
   return (
     <div className={`CommentEdit_Module ${className || ''}`} style={style} {...props}>
-      <textarea maxLength={200} onChange={e => setEditingContents(e.currentTarget.value)} value={editingContents} />
+      <textarea
+        maxLength={200}
+        onChange={e => setEditingContents(e.currentTarget.value)}
+        ref={textareaRef}
+        value={editingContents}
+      />
       <button type="button" onClick={onClickSave}>
         저장
       </button>

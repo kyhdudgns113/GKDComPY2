@@ -1,4 +1,4 @@
-import {useCallback, useState} from 'react'
+import {useCallback} from 'react'
 import {useParams} from 'react-router-dom'
 
 import {useAuthStatesContext, useDocumentCallbacksContext} from '@context'
@@ -15,25 +15,22 @@ import '../_style/CommentObject.scss'
 
 type CommentObjectProps = DivCommonProps & {
   comment: CommentType
+  isEditing: boolean
+  onStartEdit: (commentOId: string) => void
+  onEndEdit: () => void
 }
 
-export const CommentObject: FC<CommentObjectProps> = ({comment, className, style, ...props}) => {
+export const CommentObject: FC<CommentObjectProps> = ({comment, isEditing, onStartEdit, onEndEdit, className, style, ...props}) => {
   const {postOId} = useParams()
   const {commAuth, userOId} = useAuthStatesContext()
   const {loadPost, deleteComment} = useDocumentCallbacksContext()
-
-  const [isEditing, setIsEditing] = useState(false)
 
   const isMine = comment.authorUserOId === userOId
   const canDeleteComment = isMine || commAuth >= AUTH_GOLD
 
   const onClickEdit = useCallback(() => {
-    setIsEditing(true)
-  }, [])
-
-  const onSaved = useCallback(() => {
-    setIsEditing(false)
-  }, [])
+    onStartEdit(comment.commentOId)
+  }, [comment.commentOId, onStartEdit])
 
   const onClickDelete = useCallback(() => {
     if (!confirm('댓글을 삭제하시겠습니까?')) return
@@ -47,7 +44,11 @@ export const CommentObject: FC<CommentObjectProps> = ({comment, className, style
       <div className="_comment_wrapper">
         <p className="_author_comment">{displayUserName(comment.authorUserName, comment.authorUserId)}</p>
 
-        {isEditing ? <CommentEditModule comment={comment} onSaved={onSaved} /> : <p className="_contents_comment">{comment.contents}</p>}
+        {isEditing ? (
+          <CommentEditModule comment={comment} onSaved={onEndEdit} />
+        ) : (
+          <p className="_contents_comment">{comment.contents}</p>
+        )}
 
         <p className="_date_comment">
           {formatCommentDate(comment.createdAt)}
