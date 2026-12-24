@@ -1,3 +1,4 @@
+export * from './BoardSlice'
 export * from './ChatSlice'
 export * from './ClubSlice'
 export * from './CommSlice'

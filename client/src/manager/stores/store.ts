@@ -6,6 +6,7 @@ import * as Slices from './slices'
 
 export const store = configureStore({
   reducer: {
+    Board: Slices.boardSlice.reducer,
     Chat: Slices.chatSlice.reducer,
     Club: Slices.clubSlice.reducer,
     Community: Slices.communitySlice.reducer,
@@ -27,6 +28,7 @@ export const useAppSelector = useSelector.withTypes<AdminStates>()
 
 // AREA1: States
 
+export const useBoardStates = () => useAppSelector(state => state.Board)
 export const useChatStates = () => useAppSelector(state => state.Chat)
 export const useClubStates = () => useAppSelector(state => state.Club)
 export const useCommunityStates = () => useAppSelector(state => state.Community)
@@ -50,6 +52,7 @@ export const useTestStates = () => useAppSelector(state => state.Test)
 
 // AREA2: Actions
 
+export const useBoardActions = () => Slices.boardSlice.actions
 export const useChatActions = () => Slices.chatSlice.actions
 export const useClubActions = () => Slices.clubSlice.actions
 export const useCommunityActions = () => Slices.communitySlice.actions
