@@ -4,10 +4,9 @@
       align-items: center;
       display: flex;
       flex-direction: column;
+      flex-shrink: 0;
 
-      height: 100%;
-
-      overflow: auto;
+      min-height: 100%;
 
       width: 100%;
     }

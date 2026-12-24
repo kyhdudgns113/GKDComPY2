@@ -12,10 +12,10 @@ import * as U from '@util'
 // prettier-ignore
 type ContextType = {
   addCommunityClub: (commOId: string, clubName: string) => Promise<boolean>
-  addCommunityUser: (commOId: string, userId: string, password: string) => Promise<boolean>
+  addCommunityUser: (commOId: string, userId: string, userName: string, password: string) => Promise<boolean>
 
   modifyCommunityClub: (clubOId: string, newClubName: string) => Promise<boolean>,
-  modifyCommunityUser: (userOId: string, newUserId: string, newPassword: string, newCommAuth: number) => Promise<boolean>,
+  modifyCommunityUser: (userOId: string, newUserName: string, newPassword: string) => Promise<boolean>,
 
   loadUsersCommunity: () => Promise<boolean>
 }
@@ -65,9 +65,9 @@ export const CommunityCallbacksProvider: FC<PropsWithChildren> = ({children}) =>
   )
 
   const addCommunityUser = useCallback(
-    async (commOId: string, userId: string, password: string) => {
+    async (commOId: string, userId: string, userName: string, password: string) => {
       const url = `/client/community/addCommUser`
-      const data: HTTP.AddCommUserDataType = {commOId, userId, password}
+      const data: HTTP.AddCommUserDataType = {commOId, userId, userName, password}
       return F.postWithJwt(url, data)
         .then(res => res.json())
         .then(res => {
@@ -119,9 +119,9 @@ export const CommunityCallbacksProvider: FC<PropsWithChildren> = ({children}) =>
   )
 
   const modifyCommunityUser = useCallback(
-    async (userOId: string, newUserId: string, newPassword: string, newCommAuth: number) => {
+    async (userOId: string, newUserName: string, newPassword: string) => {
       const url = `/client/community/modifyCommUser`
-      const data: HTTP.ModifyCommUserDataType = {userOId, newUserId, newPassword, newCommAuth}
+      const data: HTTP.ModifyCommUserDataType = {userOId, newUserName, newPassword}
       return F.putWithJwt(url, data)
         .then(res => res.json())
         .then(res => {

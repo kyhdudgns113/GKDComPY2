@@ -22,6 +22,8 @@ export class UserDBService {
      * 입력값
      * - userId: string
      *     + 사용자 ID
+     * - userName: string
+     *     + 사용자 닉네임
      * - password: string
      *     + 사용자 비밀번호
      *
@@ -29,17 +31,40 @@ export class UserDBService {
      * - User 타입 데이터
      *
      * 작동 순서
-     * 1. 중복없는 userOId 생성
-     * 2. 비밀번호 bcrypt 화
-     * 3. 데이터베이스에 저장
-     * 4. User 타입 데이터 반환
+     * 1. userName, password 가 비었는지 확인
+     * 2. 중복없는 userOId 생성
+     * 3. 비밀번호 bcrypt 화
+     * 4. 데이터베이스에 저장
+     * 5. User 타입 데이터 반환
      */
-    const {commOId, userId, password} = dto
+    const {commOId, userId, userName, password} = dto
     const connection = await this.dbService.getConnection()
     let userOId = U.generateObjectId()
 
     try {
-      // 1. userOId 중복 체크 및 재생성
+      // 1. userName, password 가 비었는지 확인
+      if (!userName) {
+        throw {
+          gkd: {userName: `userName 이 비었어요`},
+          gkdErrCode: 'USERDB_CREATE_USER_EMPTY_USERNAME',
+          gkdErrMsg: `userName 이 비었어요`,
+          gkdStatus: {commOId, userId, userName},
+          statusCode: 400,
+          where
+        } as T.ErrorObjType
+      }
+      if (!password) {
+        throw {
+          gkd: {password: `password 가 비었어요`},
+          gkdErrCode: 'USERDB_CREATE_USER_EMPTY_PASSWORD',
+          gkdErrMsg: `password 가 비었어요`,
+          gkdStatus: {commOId, userId, userName},
+          statusCode: 400,
+          where
+        } as T.ErrorObjType
+      }
+
+      // 2. userOId 중복 체크 및 재생성
       while (true) {
         const queryRead = 'SELECT userOId FROM users WHERE userOId = ?'
         const paramRead = [userOId]
@@ -49,31 +74,34 @@ export class UserDBService {
         userOId = U.generateObjectId()
       }
 
-      // 2. 비밀번호 bcrypt 해시화
+      // 3. 비밀번호 bcrypt 해시화
       const hashedPassword = await bcrypt.hash(password, gkdSaltOrRounds)
 
-      // 3. 데이터베이스에 저장
-      const queryInsert = `INSERT INTO users (userOId, userId, hashedPassword, commAuth, commOId) VALUES (?, ?, ?, ?, ?)`
-      const paramInsert = [userOId, userId, hashedPassword, AUTH_SILVER, commOId]
+      // 4. 데이터베이스에 저장
+      const queryInsert = `INSERT INTO users (userOId, userId, userName, hashedPassword, commAuth, commOId) VALUES (?, ?, ?, ?, ?, ?)`
+      const paramInsert = [userOId, userId, userName, hashedPassword, AUTH_SILVER, commOId]
       await connection.execute(queryInsert, paramInsert)
 
-      // 4. User 타입 데이터 반환
+      // 5. User 타입 데이터 반환
       const user: ST.UserType = {
         commAuth: AUTH_NORMAL,
         commOId,
         userOId,
-        userId
+        userId,
+        userName
       }
       return {user}
       // ::
     } catch (errObj) {
       // ::
-      if (errObj.errno === 1062) {
+      if ((errObj as any).errno === 1062) {
+        const sqlMessage = `${(errObj as any).sqlMessage || ''}`
+        const isUserNameDup = sqlMessage.includes('unique_commOId_userName')
         throw {
-          gkd: {duplicate: `${commOId} 에서 userId 인 ${userId} 중복이에요`},
-          gkdErrCode: 'USERDB_CREATE_USER_DUPLICATE',
-          gkdErrMsg: `userId 가 중복이에요`,
-          gkdStatus: {commOId, userId},
+          gkd: {duplicate: isUserNameDup ? `userName 중복이에요` : `userId 중복이에요`},
+          gkdErrCode: isUserNameDup ? 'USERDB_CREATE_USER_USERNAME_DUPLICATE' : 'USERDB_CREATE_USER_DUPLICATE',
+          gkdErrMsg: isUserNameDup ? `userName 이 중복이에요` : `userId 가 중복이에요`,
+          gkdStatus: {commOId, userId, userName},
           statusCode: 400,
           where
         } as T.ErrorObjType
@@ -101,9 +129,10 @@ export class UserDBService {
      *
      * 작동 순서
      * 1. userId 가 ADMIN_USER_ID 가 아닌지 확인
-     * 2. 중복없는 userOId 생성
-     * 3. 비밀번호 bcrypt 화
-     * 4. 데이터베이스에 저장
+     * 2. password 가 비었는지 확인
+     * 3. 중복없는 userOId 생성
+     * 4. 비밀번호 bcrypt 화
+     * 5. 데이터베이스에 저장
      */
 
     const {userId, password} = dto
@@ -123,7 +152,19 @@ export class UserDBService {
         } as T.ErrorObjType
       }
 
-      // 2. 중복없는 userOId 생성
+      // 2. password 가 비었는지 확인
+      if (!password) {
+        throw {
+          gkd: {password: `password 가 비었어요`},
+          gkdErrCode: 'USERDB_CREATE_USER_ADMIN_EMPTY_PASSWORD',
+          gkdErrMsg: `password 가 비었어요`,
+          gkdStatus: {userId},
+          statusCode: 400,
+          where
+        } as T.ErrorObjType
+      }
+
+      // 3. 중복없는 userOId 생성
       while (true) {
         const queryRead = 'SELECT userOId FROM users WHERE userOId = ?'
         const paramRead = [userOId]
@@ -133,17 +174,17 @@ export class UserDBService {
         userOId = U.generateObjectId()
       }
 
-      // 3. 비밀번호 bcrypt 화
+      // 4. 비밀번호 bcrypt 화
       const hashedPassword = await bcrypt.hash(password, gkdSaltOrRounds)
 
-      // 4. 데이터베이스에 저장
+      // 5. 데이터베이스에 저장
       const queryInsert = `INSERT INTO users (userOId, userId, hashedPassword, commAuth, commOId) VALUES (?, ?, ?, ?, ?)`
       const paramInsert = [userOId, userId, hashedPassword, AUTH_ADMIN, 'admin']
       await connection.execute(queryInsert, paramInsert)
       // ::
     } catch (errObj) {
       // ::
-      if (errObj.errno === 1062) {
+      if ((errObj as any).errno === 1062) {
         throw {
           gkd: {duplicate: `userId 중복이에요`},
           gkdErrCode: 'USERDB_CREATE_USER_ADMIN_DUPLICATE',
@@ -185,7 +226,7 @@ export class UserDBService {
     try {
       // 1. DB에서 해당 공동체에 속한 유저들의 배열 읽기
       const queryRead = `
-        SELECT userOId, userId, commAuth, commOId FROM users 
+        SELECT userOId, userId, userName, commAuth, commOId FROM users 
           WHERE commOId = ?
       `
       const paramRead = [commOId]
@@ -201,6 +242,7 @@ export class UserDBService {
         const elem: T.UserType = {
           userOId: row.userOId,
           userId: row.userId,
+          userName: row.userName,
           commAuth: row.commAuth,
           commOId: row.commOId
         }
@@ -242,7 +284,7 @@ export class UserDBService {
     const connection = await this.dbService.getConnection()
     try {
       // 1. DB에서 userId로 사용자 조회
-      const queryRead = 'SELECT userOId, userId, hashedPassword, commAuth, commOId FROM users WHERE userId = ?'
+      const queryRead = 'SELECT userOId, userId, userName, hashedPassword, commAuth, commOId FROM users WHERE userId = ?'
       const paramRead = [userId]
       const [resultRows] = await connection.execute(queryRead, paramRead)
       const resultArray = resultRows as RowDataPacket[]
@@ -253,7 +295,7 @@ export class UserDBService {
       }
 
       const userData = resultArray[0]
-      const {userOId, hashedPassword, commAuth, commOId} = userData
+      const {userOId, userName, hashedPassword, commAuth, commOId} = userData
 
       // 3. 비밀번호 검증
       const isPasswordValid = await bcrypt.compare(password, hashedPassword)
@@ -264,7 +306,7 @@ export class UserDBService {
       }
 
       // 5. 비밀번호가 일치하면 User 타입 데이터 반환
-      const user: ST.UserType = {commAuth, commOId, userOId, userId}
+      const user: ST.UserType = {commAuth, commOId, userOId, userId, userName}
       return {user}
       // ::
     } catch (errObj) {
@@ -279,7 +321,7 @@ export class UserDBService {
   async readUserByUserOId(where: string, userOId: string) {
     const connection = await this.dbService.getConnection()
     try {
-      const queryRead = 'SELECT userOId, userId, commAuth, commOId FROM users WHERE userOId = ?'
+      const queryRead = 'SELECT userOId, userId, userName, commAuth, commOId FROM users WHERE userOId = ?'
       const paramRead = [userOId]
       const [resultRows] = await connection.execute(queryRead, paramRead)
       const resultArray = resultRows as RowDataPacket[]
@@ -288,9 +330,9 @@ export class UserDBService {
         return {user: null}
       }
 
-      const {userId, commAuth, commOId} = resultArray[0]
+      const {userId, userName, commAuth, commOId} = resultArray[0]
 
-      const user: ST.UserType = {commAuth, commOId, userOId, userId}
+      const user: ST.UserType = {commAuth, commOId, userOId, userId, userName}
 
       return {user}
       // ::
@@ -314,6 +356,8 @@ export class UserDBService {
      *     + 수정할 유저의 OId
      * - newUserId: string
      *     + 유저의 새로운 ID (비어있으면 바꾸지 않음)
+     * - newUserName: string
+     *     + 유저의 새로운 닉네임 (비어있으면 바꾸지 않음)
      * - newPassword: string
      *     + 유저의 새로운 비밀번호 (비어있으면 바꾸지 않음)
      * - newCommAuth: number
@@ -325,7 +369,7 @@ export class UserDBService {
      * 3. 데이터베이스 업데이트 실행
      */
 
-    const {userOId, newUserId, newPassword, newCommAuth} = dto
+    const {userOId, newUserId, newUserName, newPassword, newCommAuth} = dto
     const connection = await this.dbService.getConnection()
     try {
       // 1. 업데이트할 필드 확인 및 쿼리 동적 생성
@@ -336,6 +380,12 @@ export class UserDBService {
       if (newUserId && newUserId.trim() !== '') {
         updateFields.push('userId = ?')
         updateParams.push(newUserId)
+      }
+
+      // newUserName이 비어있지 않으면 업데이트
+      if (newUserName && newUserName.trim() !== '') {
+        updateFields.push('userName = ?')
+        updateParams.push(newUserName)
       }
 
       // 2. newPassword가 있으면 bcrypt 해시화
@@ -371,12 +421,14 @@ export class UserDBService {
       // ::
     } catch (errObj) {
       // ::
-      if (errObj.errno === 1062) {
+      if ((errObj as any).errno === 1062) {
+        const sqlMessage = `${(errObj as any).sqlMessage || ''}`
+        const isUserNameDup = sqlMessage.includes('unique_commOId_userName')
         throw {
-          gkd: {duplicate: `userId 중복이에요`},
-          gkdErrCode: 'USERDB_UPDATE_USER_DUPLICATE',
-          gkdErrMsg: `userId 중복이에요`,
-          gkdStatus: {userOId, newUserId},
+          gkd: {duplicate: isUserNameDup ? `userName 중복이에요` : `userId 중복이에요`},
+          gkdErrCode: isUserNameDup ? 'USERDB_UPDATE_USER_USERNAME_DUPLICATE' : 'USERDB_UPDATE_USER_DUPLICATE',
+          gkdErrMsg: isUserNameDup ? `userName 이 중복이에요` : `userId 중복이에요`,
+          gkdStatus: {userOId, newUserId, newUserName},
           statusCode: 400,
           where
         } as T.ErrorObjType

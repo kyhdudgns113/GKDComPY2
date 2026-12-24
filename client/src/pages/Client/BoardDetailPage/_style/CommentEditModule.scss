@@ -1,0 +1,25 @@
+@use '../../../../base/styles/values.scss' as v;
+
+.CommentEdit_Module {
+  textarea {
+    border-color: v.$SAKURA_BORDER;
+    border-radius: 8px;
+    border-width: 1px;
+
+    box-sizing: border-box;
+    display: block;
+    font-size: 16px;
+
+    margin-top: 4px;
+    min-height: 60px;
+    overflow: hidden;
+
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+
+    resize: none;
+    width: 100%;
+  }
+}

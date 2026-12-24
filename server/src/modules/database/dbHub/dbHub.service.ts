@@ -23,7 +23,8 @@ export class DBHubService {
     private readonly clubDBService: TB.ClubDBService,
     private readonly communityDBService: TB.CommunityDBService,
     private readonly dailyRecordDBService: TB.DailyRecordDBService,
-    private readonly docDBService: TB.DocDBService,
+    private readonly postDBService: TB.PostDBService,
+    private readonly commentDBService: TB.CommentDBService,
 
     private readonly eMemberDBService: TB.EMemberDBService,
     private readonly memberDBService: TB.MemberDBService,
@@ -161,26 +162,6 @@ export class DBHubService {
       throw errObj
     }
   }
-  async readCommunityDocument(where: string, commOId: string) {
-    try {
-      const {contents} = await this.communityDBService.readCommunityDocument(where, commOId)
-      return {contents}
-      // ::
-    } catch (errObj) {
-      // ::
-      throw errObj
-    }
-  }
-
-  async updateCommunityDocument(where: string, dto: DTO.UpdateCommDocDTO) {
-    try {
-      await this.communityDBService.updateCommunityDocument(where, dto)
-      // ::
-    } catch (errObj) {
-      // ::
-      throw errObj
-    }
-  }
 
   // AREA4: DailyRecord Area
 
@@ -215,25 +196,99 @@ export class DBHubService {
     }
   }
 
-  // AREA5: Document Area
+  // AREA5: Board Area
 
-  async readDocumentByClubOId(where: string, clubOId: string) {
+  async createPost(where: string, dto: DTO.CreatePostDTO) {
     try {
-      const {document, contents} = await this.docDBService.readDocumentByClubOId(where, clubOId)
-      return {document, contents}
-      // ::
+      const {post} = await this.postDBService.createPost(where, dto)
+      return {post}
     } catch (errObj) {
-      // ::
       throw errObj
     }
   }
 
-  async updateDocument(where: string, dto: DTO.UpdateDocumentDTO) {
+  async readPostByPostOId(where: string, postOId: string) {
     try {
-      await this.docDBService.updateDocument(where, dto)
-      // ::
+      const {post} = await this.postDBService.readPostByPostOId(where, postOId)
+      return {post}
     } catch (errObj) {
-      // ::
+      throw errObj
+    }
+  }
+
+  async readCommPostArr(where: string, commOId: string) {
+    try {
+      const {postArr} = await this.postDBService.readCommPostArr(where, commOId)
+      return {postArr}
+    } catch (errObj) {
+      throw errObj
+    }
+  }
+
+  async readClubPostArr(where: string, clubOId: string) {
+    try {
+      const {postArr} = await this.postDBService.readClubPostArr(where, clubOId)
+      return {postArr}
+    } catch (errObj) {
+      throw errObj
+    }
+  }
+
+  async updatePost(where: string, dto: DTO.UpdatePostDTO) {
+    try {
+      await this.postDBService.updatePost(where, dto)
+    } catch (errObj) {
+      throw errObj
+    }
+  }
+
+  async deletePost(where: string, postOId: string) {
+    try {
+      await this.postDBService.deletePost(where, postOId)
+    } catch (errObj) {
+      throw errObj
+    }
+  }
+
+  async createComment(where: string, dto: DTO.CreateCommentDTO) {
+    try {
+      const {comment} = await this.commentDBService.createComment(where, dto)
+      return {comment}
+    } catch (errObj) {
+      throw errObj
+    }
+  }
+
+  async readCommentByCommentOId(where: string, commentOId: string) {
+    try {
+      const {comment} = await this.commentDBService.readCommentByCommentOId(where, commentOId)
+      return {comment}
+    } catch (errObj) {
+      throw errObj
+    }
+  }
+
+  async readCommentArrByPostOId(where: string, postOId: string) {
+    try {
+      const {commentArr} = await this.commentDBService.readCommentArrByPostOId(where, postOId)
+      return {commentArr}
+    } catch (errObj) {
+      throw errObj
+    }
+  }
+
+  async updateComment(where: string, dto: DTO.UpdateCommentDTO) {
+    try {
+      await this.commentDBService.updateComment(where, dto)
+    } catch (errObj) {
+      throw errObj
+    }
+  }
+
+  async deleteComment(where: string, commentOId: string) {
+    try {
+      await this.commentDBService.deleteComment(where, commentOId)
+    } catch (errObj) {
       throw errObj
     }
   }

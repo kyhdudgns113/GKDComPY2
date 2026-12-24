@@ -21,8 +21,14 @@ function App() {
         <Route path="entireMember" element={<P.EntireMemberPage />} />
 
         <Route path="commonDoc" element={<P.ClientCommDocPage />} />
+        <Route path="commonDoc/write" element={<P.BoardWritePage />} />
+        <Route path="commonDoc/post/:postOId" element={<P.BoardDetailPage />} />
+        <Route path="commonDoc/post/:postOId/edit" element={<P.BoardEditPage />} />
 
         <Route path="club/discuss/:clubOId" element={<P.ClubDiscussPage />} />
+        <Route path="club/discuss/:clubOId/write" element={<P.BoardWritePage />} />
+        <Route path="club/discuss/:clubOId/post/:postOId" element={<P.BoardDetailPage />} />
+        <Route path="club/discuss/:clubOId/post/:postOId/edit" element={<P.BoardEditPage />} />
         <Route path="club/member/:clubOId" element={<P.ClubMemberPage />} />
         <Route path="club/record/:clubOId" element={<P.ClubRecordPage />} />
         <Route path="club/record/:clubOId/:weekOId" element={<P.ClubRecordPage />} />

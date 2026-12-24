@@ -43,7 +43,7 @@ export const ClubRowDiscuss: FC<ClubRowDiscussProps> = ({club, className, style,
       {...props} // ::
     >
       {/* 1. 타이틀 */}
-      <p className="_title_row_part">{`:: 회의록`}</p>
+      <p className="_title_row_part">{`:: 게시판`}</p>
 
       {/* 2. 선택 여부 아이콘 */}
       {isSelected && <Icon className="_icon_selected" iconName="search" />}

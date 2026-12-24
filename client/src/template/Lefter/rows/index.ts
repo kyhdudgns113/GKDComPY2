@@ -1,6 +1,7 @@
 export * from './BanMemberRow'
 export * from './CommDocRow'
 export * from './ClubRow'
+export * from './DummyBoardRow'
 export * from './EntireMemberRow'
 export * from './MainPageRow'
 export * from './SubMemberRow'

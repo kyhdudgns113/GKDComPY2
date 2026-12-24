@@ -1,5 +1,7 @@
 import {useEffect, useState, useCallback} from 'react'
+
 import {Icon} from '@component'
+import {useCommunityCallbacksContext} from '@context'
 import {AUTH_ADMIN, AUTH_SILVER, AUTH_GOLD, AUTH_NORMAL} from '@secret'
 import {useAppDispatch} from '@store'
 import {openModalModifyUser, selectUser} from '@store'
@@ -13,6 +15,8 @@ type UserRowGroupProps = DivCommonProps & {
 }
 
 export const UserRowGroup: FC<UserRowGroupProps> = ({user, className, style, ...props}) => {
+  const {deleteCommunityUser} = useCommunityCallbacksContext()
+
   const [crownColor, setCrownColor] = useState<string>('_color_normal')
 
   const dispatch = useAppDispatch()
@@ -21,11 +25,11 @@ export const UserRowGroup: FC<UserRowGroupProps> = ({user, className, style, ...
     (user: UserType) => (e: MouseEvent<HTMLSpanElement>) => {
       e.stopPropagation()
 
-      if (confirm(`${user.userId} 유저를 삭제하시겠습니까?`)) {
-        console.log(`${user.userId}`)
+      if (confirm(`${user.userName || user.userId} 유저를 삭제하시겠습니까?`)) {
+        deleteCommunityUser(user.userOId)
       }
     },
-    []
+    [] // eslint-disable-line react-hooks/exhaustive-deps
   )
 
   const onClickUserRow = useCallback(
@@ -64,7 +68,7 @@ export const UserRowGroup: FC<UserRowGroupProps> = ({user, className, style, ...
       style={style}
       {...props} // ::
     >
-      <p className="_title_group">{user.userId}</p>
+      <p className="_title_group">{user.userName || user.userId}</p>
       {user.commAuth !== AUTH_NORMAL && <Icon iconName="crown" className={`_crown_icon ${crownColor}`} />}
 
       <Icon iconName="cancel" className="_delete_icon" onClick={onClickDeleteUser(user)} />

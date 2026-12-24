@@ -1,4 +1,5 @@
 export * from './alertErrors'
+export * from './boardMarkdown'
 export * from './converts'
 export * from './dateFunctions'
 export * from './localStorageP'

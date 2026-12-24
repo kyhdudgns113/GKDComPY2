@@ -20,6 +20,7 @@ export type AddCommunityDataType = {
 export type AddCommUserDataType = {
   commOId: string
   userId: string
+  userName: string
   password: string
 }
 
@@ -39,8 +40,20 @@ export type AddRowMemberDataType = {
   position: number
 }
 
-export type ModifyClubDocDataType = {
+export type CreateClubPostDataType = {
   clubOId: string
+  title: string
+  contents: string
+}
+
+export type CreateCommPostDataType = {
+  commOId: string
+  title: string
+  contents: string
+}
+
+export type CreateCommentDataType = {
+  postOId: string
   contents: string
 }
 
@@ -49,16 +62,21 @@ export type ModifyCommClubDataType = {
   newClubName: string
 }
 
-export type ModifyCommDocDataType = {
-  commOId: string
+export type ModifyCommentDataType = {
+  commentOId: string
+  contents: string
+}
+
+export type ModifyPostDataType = {
+  postOId: string
+  title: string
   contents: string
 }
 
 export type ModifyCommUserDataType = {
   userOId: string
-  newUserId: string
+  newUserName: string
   newPassword: string
-  newCommAuth: number
 }
 
 export type ModifyDailyInfoDataType = {

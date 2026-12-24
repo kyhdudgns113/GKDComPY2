@@ -16,28 +16,30 @@ export const ModalAddUser: FC<ModalAddUserProps> = ({className, style, ...props}
   const {addCommunityUser} = useCommunityCallbacksContext()
 
   const [userId, setUserId] = useState('')
+  const [userName, setUserName] = useState('')
   const [password, setPassword] = useState('')
 
   const dispatch = useAppDispatch()
   const selectedCommunity = useAppSelector(selectSelectedCommunity)
 
   const onSubmit = useCallback(
-    (selectedCommunity: CommunityType, userId: string, password: string) => (e: FormEvent<HTMLFormElement>) => {
-      e.preventDefault()
-      e.stopPropagation()
+    (selectedCommunity: CommunityType, userId: string, userName: string, password: string) =>
+      (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        e.stopPropagation()
 
-      const {commOId} = selectedCommunity
+        const {commOId} = selectedCommunity
 
-      if (!commOId) return
+        if (!commOId) return
 
-      addCommunityUser(commOId, userId, password) // ::
-        .then(res => {
-          if (res) {
-            alert('유저 추가 성공')
-            dispatch(closeModal())
-          }
-        })
-    },
+        addCommunityUser(commOId, userId, userName, password) // ::
+          .then(res => {
+            if (res) {
+              alert('유저 추가 성공')
+              dispatch(closeModal())
+            }
+          })
+      },
     [addCommunityUser, dispatch] // addCommunityUser 가 dispatch 에 의존성이 있어서 여기 넣어줘야 한다
   )
 
@@ -46,8 +48,8 @@ export const ModalAddUser: FC<ModalAddUserProps> = ({className, style, ...props}
       {/* 1. 타이틀 */}
       <p className="_title_modal">유저 추가</p>
 
-      {/* 2. 유저 생성 Form (ID, PW, commAuth) */}
-      <form className="_form_add" onSubmit={onSubmit(selectedCommunity, userId, password)}>
+      {/* 2. 유저 생성 Form (ID, 닉네임, PW) */}
+      <form className="_form_add" onSubmit={onSubmit(selectedCommunity, userId, userName, password)}>
         <div className="_label_block_form">
           <label htmlFor="userId">아이디</label>
           <input
@@ -58,6 +60,19 @@ export const ModalAddUser: FC<ModalAddUserProps> = ({className, style, ...props}
             required={true}
             type="text"
             value={userId}
+          />
+        </div>
+
+        <div className="_label_block_form">
+          <label htmlFor="userName">닉네임</label>
+          <input
+            className="_input_userName_form"
+            id="userName_modal"
+            onChange={e => setUserName(e.currentTarget.value)}
+            placeholder="닉네임을 입력하세요"
+            required={true}
+            type="text"
+            value={userName}
           />
         </div>
 

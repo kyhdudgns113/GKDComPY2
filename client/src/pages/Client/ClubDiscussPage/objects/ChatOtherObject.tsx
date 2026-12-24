@@ -9,7 +9,7 @@ type ChatOtherObjectProps = DivCommonProps & {chat: ChatType; isSameArea: boolea
 export const ChatOtherObject: FC<ChatOtherObjectProps> = ({chat, isSameArea, className, style, ...props}) => {
   return (
     <div className={`ChatOther_Object ${isSameArea ? '_sameArea' : ''} ${className || ''}`} style={style} {...props}>
-      {!isSameArea && <div className="_user_name_object">{chat.userId}</div>}
+      {!isSameArea && <div className="_user_name_object">{chat.userName || chat.userId}</div>}
       <div className="_content_container"> {chat.content} </div>
     </div>
   )

@@ -1,0 +1,51 @@
+@use '../../../../base/styles/values.scss' as v;
+
+.BoardPost_Object {
+  border: 2px solid v.$SAKURA_BORDER;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 10px 12px;
+
+  &:hover {
+    background-color: v.$SAKURA_BG_50;
+  }
+
+  ._row_title {
+    align-items: baseline;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  ._title_post {
+    font-weight: 700;
+  }
+
+  ._meta_post {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  ._preview_post {
+    display: -webkit-box;
+    margin-top: 6px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    p,
+    ul {
+      margin: 0;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 18px;
+    }
+  }
+
+  ._empty_post {
+    color: v.$SAKURA_BORDER;
+    margin-top: 6px;
+  }
+}

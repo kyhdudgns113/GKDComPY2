@@ -97,9 +97,9 @@ export class SocketGatewayService {
       const {chat, user} = await this.portService.chatMessage(userOId, chatRoomOId, content)
 
       const roomId = _payload.chatRoomOId
-      const {chatIdx, date} = chat
+      const {chatIdx, date, userName} = chat
       const {userId} = user
-      const payload: SCK.NewChatType = {chatIdx, chatRoomOId, date, userId, userOId, content}
+      const payload: SCK.NewChatType = {chatIdx, chatRoomOId, date, userId, userName, userOId, content}
 
       return {server, roomId, payload}
       // ::

@@ -22,8 +22,24 @@ export type CreateClubMemberDTO = {
   pitcherPower: number
 }
 
+export type CreateCommentDTO = {
+  postOId: string
+  contents: string
+  authorUserOId: string
+  authorUserId: string
+}
+
 export type CreateCommunityAdminDTO = {
   commName: string
+}
+
+export type CreatePostDTO = {
+  commOId: string
+  clubOId: string | null
+  title: string
+  contents: string
+  authorUserOId: string
+  authorUserId: string
 }
 
 export type CreateOrUpdateDailyRecordDTO = {
@@ -45,6 +61,7 @@ export type CreateUserAdminDTO = {
 export type CreateUserDTO = {
   commOId: string
   userId: string
+  userName: string
   password: string
 }
 
@@ -72,14 +89,17 @@ export type UpdateClubDTO = {
   newClubName: string
 }
 
-export type UpdateCommDocDTO = {
-  commOId: string
+export type UpdateCommentDTO = {
+  commentOId: string
   contents: string
 }
 
-export type UpdateDocumentDTO = {
-  clubOId: string
+export type UpdatePostDTO = {
+  postOId: string
+  title: string
   contents: string
+  editorUserOId: string
+  editorUserId: string
 }
 
 export type UpdateMemberClubOIdDTO = {
@@ -107,9 +127,10 @@ export type UpdateMemberInfoDTO = {
 
 export type UpdateUserDTO = {
   userOId: string
-  newUserId: string
-  newPassword: string
-  newCommAuth: number
+  newUserId?: string
+  newUserName?: string
+  newPassword?: string
+  newCommAuth?: number | null
 }
 
 export type UpdateDateInfoDTO = {

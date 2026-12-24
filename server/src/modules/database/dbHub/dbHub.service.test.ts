@@ -6,7 +6,8 @@ export class DBHubServiceTest {
   private static clubDBService = TB.ClubDBServiceTest.clubDBService
   private static communityDBService = TB.CommunityDBServiceTest.communityDBService
   private static dailyRecordDBService = TB.DailyRecordDBServiceTest.dailyRecordDBService
-  private static docDBService = TB.DocDBServiceTest.docDBService
+  private static postDBService = TB.PostDBServiceTest.postDBService
+  private static commentDBService = TB.CommentDBServiceTest.commentDBService
   private static eMemberDBService = TB.EMemberDBServiceTest.eMemberDBService
   private static memberDBService = TB.MemberDBServiceTest.memberDBService
   private static userDBService = TB.UserDBServiceTest.userDBService
@@ -17,7 +18,8 @@ export class DBHubServiceTest {
     this.clubDBService,
     this.communityDBService,
     this.dailyRecordDBService,
-    this.docDBService,
+    this.postDBService,
+    this.commentDBService,
     this.eMemberDBService,
     this.memberDBService,
     this.userDBService,

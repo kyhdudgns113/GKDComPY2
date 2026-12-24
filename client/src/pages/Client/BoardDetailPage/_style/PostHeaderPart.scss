@@ -1,0 +1,26 @@
+@use '../../../../base/styles/values.scss' as v;
+
+.PostHeader_Part {
+  align-items: baseline;
+
+  border-color: v.$SAKURA_BORDER;
+  border-bottom-width: 2px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: space-between;
+
+  padding-bottom: 8px;
+
+  ._title_post {
+    font-size: 24px;
+    font-weight: 700;
+
+    width: 100%;
+  }
+
+  ._meta_post {
+    white-space: nowrap;
+  }
+}

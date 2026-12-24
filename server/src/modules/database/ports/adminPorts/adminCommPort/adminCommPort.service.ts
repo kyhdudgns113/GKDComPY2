@@ -133,6 +133,8 @@ export class AdminCommPortService {
    *     + 공동체의 OId
    * - userId: string
    *     + 새로 만들 유저의 ID
+   * - userName: string
+   *     + 새로 만들 유저의 닉네임
    * - password: string
    *     + 새로 만들 유저의 비밀번호
    *
@@ -148,14 +150,14 @@ export class AdminCommPortService {
    */
   async addCommUser(jwtPayload: JwtPayloadType, data: HTTP.AddCommUserDataType) {
     const where = `/admin/community/addCommUser`
-    const {commOId, userId, password} = data
+    const {commOId, userId, userName, password} = data
 
     try {
       // 1. 권한 췍!!
       await this.dbHubService.checkUserAdmin(where, jwtPayload)
 
       // 2. 유저 생성 뙇!!
-      const dto: DTO.CreateUserDTO = {commOId, userId, password}
+      const dto: DTO.CreateUserDTO = {commOId, userId, userName, password}
       await this.dbHubService.createUser(where, dto)
 
       // 3. 공동체 읽기 뙇!!
@@ -181,6 +183,8 @@ export class AdminCommPortService {
    *     + 수정할 유저의 OId
    * - newUserId: string
    *     + 유저의 새로운 ID
+   * - newUserName: string
+   *     + 유저의 새로운 닉네임
    * - newPassword: string
    *     + 유저의 새로운 비밀번호
    * - newCommAuth: number
@@ -198,14 +202,14 @@ export class AdminCommPortService {
    */
   async modifyCommUser(jwtPayload: JwtPayloadType, data: HTTP.ModifyCommUserDataType) {
     const where = `/admin/community/modifyCommUser`
-    const {userOId, newUserId, newPassword, newCommAuth} = data
+    const {userOId, newUserId, newUserName, newPassword, newCommAuth} = data
 
     try {
       // 1. 권한 췍!!
       await this.dbHubService.checkUserAdmin(where, jwtPayload)
 
       // 2. 유저 수정 뙇!!
-      const dto: DTO.UpdateUserDTO = {userOId, newUserId, newPassword, newCommAuth}
+      const dto: DTO.UpdateUserDTO = {userOId, newUserId, newUserName, newPassword, newCommAuth}
       await this.dbHubService.updateUser(where, dto)
 
       // 3. 유저 읽기 뙇!!
@@ -337,7 +341,7 @@ export class AdminCommPortService {
       const {userArr} = await this.dbHubService.readUserArrByCommOId(where, commOId)
 
       // 2. 이름순으로 정렬 뙇!!
-      userArr.sort((a, b) => a.userId.localeCompare(b.userId))
+      userArr.sort((a, b) => (a.userName || a.userId).localeCompare(b.userName || b.userId))
 
       // 3. 반환 뙇!!
       return {userArr}
@@ -398,7 +402,7 @@ export class AdminCommPortService {
       const {userArr} = await this.dbHubService.readUserArrByCommOId(where, commOId)
 
       // 5. 이름순으로 정렬 뙇!!
-      userArr.sort((a, b) => a.userId.localeCompare(b.userId))
+      userArr.sort((a, b) => (a.userName || a.userId).localeCompare(b.userName || b.userId))
 
       // 6. 반환 뙇!!
       return {userArr}

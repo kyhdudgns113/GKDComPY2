@@ -1,3 +1,6 @@
+export * from './BoardDetailPage'
+export * from './BoardEditPage'
+export * from './BoardWritePage'
 export * from './ClientCommDocPage'
 export * from './ClientMainPage'
 export * from './ClientRootPage'

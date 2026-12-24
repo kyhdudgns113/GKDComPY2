@@ -12,9 +12,15 @@ import * as U from '@util'
 type ContextType = {
   addCommunity: (commName: string) => Promise<boolean>
   addCommunityClub: (commOId: string, clubName: string) => Promise<boolean>
-  addCommunityUser: (commOId: string, userId: string, password: string) => Promise<boolean>
+  addCommunityUser: (commOId: string, userId: string, userName: string, password: string) => Promise<boolean>
 
-  modifyCommunityUser: (userOId: string, newUserId: string, newPassword: string, newCommAuth: number) => Promise<boolean>
+  modifyCommunityUser: (
+    userOId: string,
+    newUserId: string,
+    newUserName: string,
+    newPassword: string,
+    newCommAuth: number
+  ) => Promise<boolean>
 
   loadCommArr: () => Promise<boolean>
   loadCommClubArr: (commOId: string) => Promise<boolean>
@@ -99,13 +105,13 @@ export const CommunityCallbacksProvider: FC<PropsWithChildren> = ({children}) =>
   )
 
   const addCommunityUser = useCallback(
-    async (commOId: string, userId: string, password: string) => {
+    async (commOId: string, userId: string, userName: string, password: string) => {
       /**
        * 공동체의 유저배열만 업데이트하는게 아닌, 공동체 자체를 업데이트 해야한다
        * - 사용자들이 클럽이나 유저를 변경했을 수 있다
        */
       const url = `/admin/community/addCommUser`
-      const data: HTTP.AddCommUserDataType = {commOId, userId, password}
+      const data: HTTP.AddCommUserDataType = {commOId, userId, userName, password}
       return F.postWithJwt(url, data)
         .then(res => res.json())
         .then(res => {
@@ -132,9 +138,9 @@ export const CommunityCallbacksProvider: FC<PropsWithChildren> = ({children}) =>
   // PUT AREA:
 
   const modifyCommunityUser = useCallback(
-    async (userOId: string, newUserId: string, newPassword: string, newCommAuth: number) => {
+    async (userOId: string, newUserId: string, newUserName: string, newPassword: string, newCommAuth: number) => {
       const url = `/admin/community/modifyCommUser`
-      const data: HTTP.ModifyCommUserDataType = {userOId, newUserId, newPassword, newCommAuth}
+      const data: HTTP.ModifyCommUserDataType = {userOId, newUserId, newUserName, newPassword, newCommAuth}
 
       return F.putWithJwt(url, data)
         .then(res => res.json())

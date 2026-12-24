@@ -1,6 +1,9 @@
-import {useCommunityStates} from '@store'
+import {useEffect} from 'react'
 
-import {DocContentsPart, HeaderBtnRowPart} from './parts'
+import {useDocumentCallbacksContext} from '@context'
+import {useBoardStates, useCommunityStates} from '@store'
+
+import {BoardListPart} from '../ClubDiscussPage/parts'
 
 import type {FC} from 'react'
 import type {DivCommonProps} from '@prop'
@@ -11,19 +14,18 @@ type ClientCommDocPageProps = DivCommonProps & {}
 
 export const ClientCommDocPage: FC<ClientCommDocPageProps> = ({className, style, ...props}) => {
   const {community} = useCommunityStates()
+  const {postArr} = useBoardStates()
+  const {loadCommPostArr} = useDocumentCallbacksContext()
+
+  useEffect(() => {
+    if (!community.commOId) return
+    loadCommPostArr(community.commOId)
+  }, [community.commOId, loadCommPostArr])
 
   return (
     <div className={`ClientCommDoc_Page ClientPages ${className || ''}`} style={style} {...props}>
       <div className="_container_page">
-        <div className="_header_page">
-          {/* 1. 타이틀 */}
-          <p className="_title_page">{community.commName} 공통 문서</p>
-
-          {/* 2. 버튼 행 */}
-          <HeaderBtnRowPart />
-        </div>
-
-        <DocContentsPart />
+        <BoardListPart title={`${community.commName} 게시판`} postArr={postArr} />
       </div>
     </div>
   )

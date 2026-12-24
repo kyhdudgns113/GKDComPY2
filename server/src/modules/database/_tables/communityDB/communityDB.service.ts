@@ -106,14 +106,14 @@ export class CommunityDBService {
 
       // 7. 후보군 클럽 생성 뙇!!
       const subClubIdx = -1
-      const querySubClub = 'INSERT INTO clubs (clubOId, chatRoomOId, clubIdx, clubName, commOId, docOId) VALUES (?, ?, ?, ?, ?, ?)'
-      const paramSubClub = [subClubOId, subClubOId, subClubIdx, '후보군', commOId, subClubOId]
+      const querySubClub = 'INSERT INTO clubs (clubOId, chatRoomOId, clubIdx, clubName, commOId) VALUES (?, ?, ?, ?, ?)'
+      const paramSubClub = [subClubOId, subClubOId, subClubIdx, '후보군', commOId]
       await connection.execute(querySubClub, paramSubClub)
 
       // 8. 탈퇴 멤버 클럽 생성 뙇!!
       const banClubIdx = -2
-      const queryBanClub = 'INSERT INTO clubs (clubOId, chatRoomOId, clubIdx, clubName, commOId, docOId) VALUES (?, ?, ?, ?, ?, ?)'
-      const paramBanClub = [banClubOId, banClubOId, banClubIdx, '탈퇴', commOId, banClubOId]
+      const queryBanClub = 'INSERT INTO clubs (clubOId, chatRoomOId, clubIdx, clubName, commOId) VALUES (?, ?, ?, ?, ?)'
+      const paramBanClub = [banClubOId, banClubOId, banClubIdx, '탈퇴', commOId]
       await connection.execute(queryBanClub, paramBanClub)
 
       // 9. 후보군 클럽 채팅방 생성 뙇!!
@@ -240,52 +240,6 @@ export class CommunityDBService {
 
       const community: T.CommunityType = {commOId, commName, maxUsers, maxClubs, banClubOId, subClubOId}
       return {community}
-      // ::
-    } catch (errObj) {
-      // ::
-      throw errObj
-      // ::
-    } finally {
-      // ::
-      connection.release()
-    }
-  }
-  async readCommunityDocument(where: string, commOId: string) {
-    const connection = await this.dbService.getConnection()
-    try {
-      const queryRead = 'SELECT contents FROM commDocs WHERE commOId = ?'
-      const paramRead = [commOId]
-      const [resultRows] = await connection.execute(queryRead, paramRead)
-      const resultArray = resultRows as RowDataPacket[]
-
-      if (resultArray.length === 0) {
-        const queryCreate = 'INSERT INTO commDocs (commOId, contents) VALUES (?, ?)'
-        const paramCreate = [commOId, '']
-        await connection.execute(queryCreate, paramCreate)
-        return {contents: ''}
-      } // ::
-      else {
-        const {contents} = resultArray[0]
-        return {contents}
-      } // ::
-      // ::
-    } catch (errObj) {
-      // ::
-      throw errObj
-      // ::
-    } finally {
-      // ::
-      connection.release()
-    }
-  }
-
-  async updateCommunityDocument(where: string, dto: DTO.UpdateCommDocDTO) {
-    const connection = await this.dbService.getConnection()
-    try {
-      const {commOId, contents} = dto
-      const queryUpdate = 'UPDATE commDocs SET contents = ? WHERE commOId = ?'
-      const paramUpdate = [contents, commOId]
-      await connection.execute(queryUpdate, paramUpdate)
       // ::
     } catch (errObj) {
       // ::

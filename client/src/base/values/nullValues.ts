@@ -63,12 +63,46 @@ export const NULL_MEMBER = () => {
   return ret
 }
 
+export const NULL_POST = () => {
+  const ret: ST.PostType = {
+    postOId: '',
+    commOId: '',
+    clubOId: null,
+    title: '',
+    contents: '',
+    authorUserOId: '',
+    authorUserId: '',
+    authorUserName: null,
+    editorUserOId: '',
+    editorUserId: '',
+    createdAt: '',
+    updatedAt: ''
+  }
+  return ret
+}
+
+export const NULL_COMMENT = () => {
+  const ret: ST.CommentType = {
+    commentOId: '',
+    postOId: '',
+    contents: '',
+    authorUserOId: '',
+    authorUserId: '',
+    authorUserName: null,
+    createdAt: '',
+    updatedAt: '',
+    isEdited: false
+  }
+  return ret
+}
+
 export const NULL_USER = () => {
   const ret: ST.UserType = {
     commAuth: AUTH_NORMAL,
     commOId: '',
     userOId: '',
-    userId: ''
+    userId: '',
+    userName: null
   }
   return ret
 }
