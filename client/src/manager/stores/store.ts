@@ -10,7 +10,6 @@ export const store = configureStore({
     Chat: Slices.chatSlice.reducer,
     Club: Slices.clubSlice.reducer,
     Community: Slices.communitySlice.reducer,
-    Document: Slices.docSlice.reducer,
     EMember: Slices.eMemberSlice.reducer,
     Member: Slices.memberSlice.reducer,
     Modal: Slices.modalSlice.reducer,
@@ -32,7 +31,6 @@ export const useBoardStates = () => useAppSelector(state => state.Board)
 export const useChatStates = () => useAppSelector(state => state.Chat)
 export const useClubStates = () => useAppSelector(state => state.Club)
 export const useCommunityStates = () => useAppSelector(state => state.Community)
-export const useDocumentStates = () => useAppSelector(state => state.Document)
 export const useMemberStates = () => useAppSelector(state => state.Member)
 export const useModalStates = () => useAppSelector(state => state.Modal)
 export const useRecordStates = () => useAppSelector(state => state.Record)
@@ -56,7 +54,6 @@ export const useBoardActions = () => Slices.boardSlice.actions
 export const useChatActions = () => Slices.chatSlice.actions
 export const useClubActions = () => Slices.clubSlice.actions
 export const useCommunityActions = () => Slices.communitySlice.actions
-export const useDocumentActions = () => Slices.docSlice.actions
 export const useEMemberActions = () => Slices.eMemberSlice.actions
 export const useMemberActions = () => Slices.memberSlice.actions
 export const useModalActions = () => Slices.modalSlice.actions

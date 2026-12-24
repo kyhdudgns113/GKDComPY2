@@ -57,19 +57,9 @@ export type CreateCommentDataType = {
   contents: string
 }
 
-export type ModifyClubDocDataType = {
-  clubOId: string
-  contents: string
-}
-
 export type ModifyCommClubDataType = {
   clubOId: string
   newClubName: string
-}
-
-export type ModifyCommDocDataType = {
-  commOId: string
-  contents: string
 }
 
 export type ModifyCommentDataType = {

@@ -40,7 +40,7 @@ export const CommDocRow: FC<CommDocRowProps> = ({className, ...props}) => {
       <Icon className={`_selected_padding ${isSelected ? '_selected' : '_unselected'}`} iconName="arrow_right_alt" />
 
       {/* 1. 타이틀 */}
-      <p className="_title_row">공통 문서</p>
+      <p className="_title_row">게시판</p>
     </div>
   )
 }

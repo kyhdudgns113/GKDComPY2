@@ -1,6 +1,6 @@
 import {createContext, useCallback, useContext} from 'react'
 
-import {useAppDispatch, useBoardActions, useDocumentActions} from '@store'
+import {useAppDispatch, useBoardActions} from '@store'
 
 import type {FC, PropsWithChildren} from 'react'
 import type {CommentType, PostType} from '@shareType'
@@ -11,12 +11,6 @@ import * as U from '@util'
 
 // prettier-ignore
 type ContextType = {
-  modifyClubDocument: (clubOId: string, contents: string) => Promise<boolean>
-  modifyCommDocument: (commOId: string, contents: string) => Promise<boolean>
-
-  loadClubDocument: (clubOId: string) => Promise<boolean>
-  loadCommDocument: (commOId: string) => Promise<boolean>
-
   loadCommPostArr: (commOId: string) => Promise<boolean>
   loadClubPostArr: (clubOId: string) => Promise<boolean>
   loadPost: (postOId: string) => Promise<boolean>
@@ -32,12 +26,6 @@ type ContextType = {
 }
 // prettier-ignore
 export const DocumentCallbacksContext = createContext<ContextType>({
-  modifyClubDocument: () => Promise.resolve(false),
-  modifyCommDocument: () => Promise.resolve(false),
-
-  loadClubDocument: () => Promise.resolve(false),
-  loadCommDocument: () => Promise.resolve(false),
-
   loadCommPostArr: () => Promise.resolve(false),
   loadClubPostArr: () => Promise.resolve(false),
   loadPost: () => Promise.resolve(false),
@@ -55,106 +43,8 @@ export const DocumentCallbacksContext = createContext<ContextType>({
 export const useDocumentCallbacksContext = () => useContext(DocumentCallbacksContext)
 
 export const DocumentCallbacksProvider: FC<PropsWithChildren> = ({children}) => {
-  const {setDocContents} = useDocumentActions()
   const {setPostArr, setSelectedPost, setCommentArr} = useBoardActions()
   const dispatch = useAppDispatch()
-
-  const modifyClubDocument = useCallback(async (clubOId: string, contents: string) => {
-    const url = `/client/document/modifyClubDocument`
-    const data: HTTP.ModifyClubDocDataType = {clubOId, contents}
-    return F.putWithJwt(url, data)
-      .then(res => res.json())
-      .then(res => {
-        const {ok, statusCode, gkdErrMsg, message, jwtFromServer} = res
-        if (ok) {
-          U.writeJwtFromServer(jwtFromServer)
-          return true
-        } // ::
-        else {
-          U.alertErrMsg(url, statusCode, gkdErrMsg, message)
-          return false
-        }
-      })
-      .catch(errObj => {
-        U.alertErrors(url, errObj)
-        return false
-      })
-  }, [])
-
-  const modifyCommDocument = useCallback(async (commOId: string, contents: string) => {
-    const url = `/client/document/modifyCommDocument`
-    const data: HTTP.ModifyCommDocDataType = {commOId, contents}
-    return F.putWithJwt(url, data)
-      .then(res => res.json())
-      .then(res => {
-        const {ok, statusCode, gkdErrMsg, message, jwtFromServer} = res
-        if (ok) {
-          U.writeJwtFromServer(jwtFromServer)
-          return true
-        } // ::
-        else {
-          U.alertErrMsg(url, statusCode, gkdErrMsg, message)
-          return false
-        }
-      })
-      .catch(errObj => {
-        U.alertErrors(url, errObj)
-        return false
-      })
-  }, [])
-
-  const loadClubDocument = useCallback(
-    async (clubOId: string) => {
-      const url = `/client/document/loadClubDocument/${clubOId}`
-      return F.getWithJwt(url)
-        .then(res => res.json())
-        .then(res => {
-          const {ok, body, statusCode, gkdErrMsg, message, jwtFromServer} = res
-
-          if (ok) {
-            const {contents} = body
-            dispatch(setDocContents(contents))
-            U.writeJwtFromServer(jwtFromServer)
-            return true
-          } // ::
-          else {
-            U.alertErrMsg(url, statusCode, gkdErrMsg, message)
-            return false
-          }
-        })
-        .catch(errObj => {
-          U.alertErrors(url, errObj)
-          return false
-        })
-    },
-    [dispatch] // eslint-disable-line react-hooks/exhaustive-deps
-  )
-
-  const loadCommDocument = useCallback(
-    async (commOId: string) => {
-      const url = `/client/document/loadCommDocument/${commOId}`
-      return F.getWithJwt(url)
-        .then(res => res.json())
-        .then(res => {
-          const {ok, body, statusCode, gkdErrMsg, message, jwtFromServer} = res
-          if (ok) {
-            const {contents} = body
-            dispatch(setDocContents(contents))
-            U.writeJwtFromServer(jwtFromServer)
-            return true
-          } // ::
-          else {
-            U.alertErrMsg(url, statusCode, gkdErrMsg, message)
-            return false
-          }
-        })
-        .catch(errObj => {
-          U.alertErrors(url, errObj)
-          return false
-        })
-    },
-    [dispatch] // eslint-disable-line react-hooks/exhaustive-deps
-  )
 
   const loadCommPostArr = useCallback(
     async (commOId: string) => {
@@ -386,12 +276,6 @@ export const DocumentCallbacksProvider: FC<PropsWithChildren> = ({children}) => 
 
   // prettier-ignore
   const value: ContextType = {
-    modifyClubDocument,
-    modifyCommDocument,
-
-    loadClubDocument,
-    loadCommDocument,
-
     loadCommPostArr,
     loadClubPostArr,
     loadPost,

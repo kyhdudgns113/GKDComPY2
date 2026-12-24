@@ -16,7 +16,7 @@ export const ClubDiscussPage: FC<ClubDiscussPageProps> = ({className, style, ...
     <div className={`ClubDiscuss_Page CliengPages ${className || ''}`} style={style} {...props}>
       {/* 2. 컨테이너 */}
       <div className="_container_page">
-        {/* 2-1. 회의록  */}
+        {/* 2-1. 게시판  */}
         <ClubDocSubPage club={clubOpened} />
 
         {/* 2-2. 채팅방 */}

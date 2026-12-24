@@ -72,12 +72,6 @@ export type CommentType = {
   isEdited: boolean
 }
 
-export type DocumentType = {
-  documentOId: string
-  clubOId: string
-  contents: string
-}
-
 export type PostType = {
   postOId: string
   commOId: string

@@ -1,0 +1,150 @@
+@use '../../../base/styles/values.scss' as v;
+
+.Board_ListPart,
+.Board_WritePage,
+.Board_EditPage,
+.Board_DetailPage {
+  color: v.$SAKURA_TEXT;
+}
+
+.Board_ListPart {
+  display: flex;
+  flex-direction: column;
+  width: 700px;
+
+  ._header_board {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  ._title_board {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    width: 100%;
+  }
+
+  ._button_write {
+    background-color: v.$SAKURA_BG_10;
+    border: 2px solid v.$SAKURA_BORDER;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 4px 8px;
+    position: absolute;
+    right: 0;
+  }
+
+  ._list_board {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    max-height: 550px;
+    overflow-y: auto;
+  }
+
+  ._block_post {
+    border: 2px solid v.$SAKURA_BORDER;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 10px 12px;
+  }
+
+  ._row_title {
+    align-items: baseline;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  ._title_post {
+    font-weight: 700;
+  }
+
+  ._meta_post {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  ._preview_post {
+    display: -webkit-box;
+    margin-top: 6px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    p,
+    ul {
+      margin: 0;
+    }
+
+    ul {
+      padding-left: 18px;
+    }
+  }
+
+  ._empty_post {
+    color: v.$SAKURA_BORDER;
+    margin-top: 6px;
+  }
+}
+
+.Board_WritePage,
+.Board_EditPage,
+.Board_DetailPage {
+  ._form_board,
+  ._container_detail {
+    border: 4px solid v.$SAKURA_BORDER;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 16px;
+    width: 700px;
+  }
+
+  ._input_title,
+  ._textarea_contents,
+  ._form_comment textarea,
+  ._edit_comment textarea {
+    border: 2px solid v.$SAKURA_BORDER;
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  ._textarea_contents {
+    min-height: 360px;
+    resize: vertical;
+  }
+
+  ._contents_post {
+    min-height: 200px;
+
+    img,
+    pre,
+    code {
+      display: none;
+    }
+  }
+
+  ._empty_post {
+    color: v.$SAKURA_BORDER;
+  }
+
+  ._row_buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  ._block_comment {
+    border-top: 1px solid v.$SAKURA_BORDER;
+    padding-top: 8px;
+  }
+
+  ._meta_comment {
+    font-size: 12px;
+  }
+}

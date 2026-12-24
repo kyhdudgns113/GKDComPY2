@@ -27,7 +27,7 @@ export const UrlEffectsProvider: FC<PropsWithChildren> = ({children}) => {
     let clubOId = ''
     let weekOId = ''
     if (url.includes('/club/discuss/')) {
-      clubOId = url.split('/club/discuss/')[1]
+      clubOId = url.split('/club/discuss/')[1].split('/')[0]
     } // ::
     else if (url.includes('/club/member/')) {
       clubOId = url.split('/club/member/')[1]

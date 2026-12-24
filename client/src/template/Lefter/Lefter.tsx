@@ -1,6 +1,6 @@
 import {useCommunityStates, useTemplateStates} from '@store'
 import {LefterToggleButton} from './buttons'
-import {MainPageRow, EntireMemberRow, ClubRow, SubMemberRow, BanMemberRow, CommDocRow} from './rows'
+import {MainPageRow, EntireMemberRow, ClubRow, SubMemberRow, BanMemberRow, CommDocRow, DummyBoardRow} from './rows'
 
 import type {FC} from 'react'
 import type {DivCommonProps} from '@prop'
@@ -11,7 +11,7 @@ import './rows/_style/LefterRowCommonStyle.scss'
 type LefterProps = DivCommonProps & {}
 
 export const Lefter: FC<LefterProps> = ({className, style, ...props}) => {
-  const {clubArr} = useCommunityStates()
+  const {clubArr, community} = useCommunityStates()
   const {isLefterOpen} = useTemplateStates()
 
   return (
@@ -25,7 +25,9 @@ export const Lefter: FC<LefterProps> = ({className, style, ...props}) => {
           <ClubRow key={clubIdx} club={club} />
         ))}
         <SubMemberRow />
+        <DummyBoardRow clubOId={community.subClubOId} title="후보군 게시판" />
         <BanMemberRow />
+        <DummyBoardRow clubOId={community.banClubOId} title="탈퇴 게시판" />
       </div>
 
       {/* 2. 토글 버튼 */}
