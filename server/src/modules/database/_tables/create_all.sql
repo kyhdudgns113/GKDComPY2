@@ -20,18 +20,6 @@ CREATE TABLE communities (
   
 )   CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
-CREATE TABLE commDocs (
-  commOId CHAR(24) NOT NULL PRIMARY KEY,
-  contents TEXT NOT NULL,
-
-  CONSTRAINT fk_commDocs_commOId
-    FOREIGN KEY (commOId)
-    REFERENCES communities (commOId)
-    ON UPDATE CASCADE
-    ON DELETE CASCADE
-
-)   CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
-
 -- 2. users 테이블 (communities와 독립적)
 CREATE TABLE users (
   userOId CHAR(24) NOT NULL PRIMARY KEY,
@@ -55,7 +43,6 @@ CREATE TABLE clubs (
   clubIdx INT NOT NULL,
   clubName VARCHAR(255) NOT NULL,
   commOId CHAR(24) NOT NULL,
-  docOId CHAR(24) NOT NULL,
 
   lastAddPrevWeekDate INT NOT NULL DEFAULT 0,
   numOfAddedPrevWeek INT NOT NULL DEFAULT 0,
@@ -284,16 +271,56 @@ CREATE TABLE dailyRecords (
 )   CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
 
 
--- 12. docs 테이블 (clubs 참조)
-CREATE TABLE docs (
-  docOId CHAR(24) NOT NULL PRIMARY KEY,
+-- 12. posts 테이블 (communities, clubs 참조)
+CREATE TABLE posts (
+  postOId CHAR(24) NOT NULL PRIMARY KEY,
 
-  clubOId CHAR(24) NOT NULL UNIQUE,
-  contents TEXT NOT NULL,
+  commOId CHAR(24) NOT NULL,
+  clubOId CHAR(24) NULL, -- NULL 이면 공동체 게시판
 
-  CONSTRAINT fk_docs_clubOId
+  title VARCHAR(32) NOT NULL,
+  contents MEDIUMTEXT NOT NULL,
+
+  authorUserOId CHAR(24) NOT NULL, -- fk 설정 안한다. 이미 삭제된 유저가 있을 수 있음
+  authorUserId VARCHAR(255) NOT NULL,
+  editorUserOId CHAR(24) NOT NULL, -- fk 설정 안한다. 이미 삭제된 유저가 있을 수 있음
+  editorUserId VARCHAR(255) NOT NULL,
+
+  createdAt DATETIME NOT NULL,
+  updatedAt DATETIME NOT NULL,
+
+  CONSTRAINT fk_posts_commOId
+    FOREIGN KEY (commOId)
+    REFERENCES communities (commOId)
+    ON UPDATE CASCADE
+    ON DELETE CASCADE,
+
+  CONSTRAINT fk_posts_clubOId
     FOREIGN KEY (clubOId)
     REFERENCES clubs (clubOId)
+    ON UPDATE CASCADE
+    ON DELETE CASCADE
+
+)   CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
+
+-- 13. comments 테이블 (posts 참조)
+CREATE TABLE comments (
+  commentOId CHAR(24) NOT NULL PRIMARY KEY,
+
+  postOId CHAR(24) NOT NULL,
+
+  contents VARCHAR(200) NOT NULL,
+
+  authorUserOId CHAR(24) NOT NULL, -- fk 설정 안한다. 이미 삭제된 유저가 있을 수 있음
+  authorUserId VARCHAR(255) NOT NULL,
+
+  createdAt DATETIME NOT NULL,
+  updatedAt DATETIME NOT NULL,
+  isEdited TINYINT(1) NOT NULL DEFAULT 0,
+
+  CONSTRAINT fk_comments_postOId
+    FOREIGN KEY (postOId)
+    REFERENCES posts (postOId)
     ON UPDATE CASCADE
     ON DELETE CASCADE
 
