@@ -60,10 +60,31 @@ export type DailyRecordType = {
   weekOId: string
 }
 
-export type DocumentType = {
-  documentOId: string
-  clubOId: string
+export type CommentType = {
+  commentOId: string
+  postOId: string
   contents: string
+  authorUserOId: string
+  authorUserId: string
+  authorUserName: string | null
+  createdAt: Date
+  updatedAt: Date
+  isEdited: boolean
+}
+
+export type PostType = {
+  postOId: string
+  commOId: string
+  clubOId: string | null
+  title: string
+  contents: string
+  authorUserOId: string
+  authorUserId: string
+  authorUserName: string | null
+  editorUserOId: string
+  editorUserId: string
+  createdAt: Date
+  updatedAt: Date
 }
 
 export type EMemberType = {

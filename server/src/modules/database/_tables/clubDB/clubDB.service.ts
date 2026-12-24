@@ -32,10 +32,8 @@ export class ClubDBService {
      * 1. OId 들 중복체크 및 재생성
      *     1. clubOId
      *     2. chatRoomOId
-     *     3. docOId
      * 2. 클럽 생성 쿼리 뙇!!
      * 3. 채팅방 생성 쿼리 뙇!!
-     * 4. 클럽 문서 생성 쿼리 뙇!!
      * 5. ClubType 형태로 반환 뙇!!
      * 6. 리턴 뙇!!
      */
@@ -43,7 +41,6 @@ export class ClubDBService {
 
     let clubOId = U.generateObjectId()
     let chatRoomOId = U.generateObjectId()
-    let docOId = U.generateObjectId()
 
     const connection = await this.dbService.getConnection()
     try {
@@ -67,30 +64,15 @@ export class ClubDBService {
         chatRoomOId = U.generateObjectId()
       }
 
-      // 1-3. docOId 중복체크 및 재생성
-      while (true) {
-        const queryRead = 'SELECT docOId FROM docs WHERE docOId = ?'
-        const paramRead = [docOId]
-        const [resultRows] = await connection.execute(queryRead, paramRead)
-        const resultArray = resultRows as RowDataPacket[]
-        if (resultArray.length === 0) break
-        docOId = U.generateObjectId()
-      }
-
       // 2. 클럽 생성 쿼리 뙇!!
-      const queryClub = 'INSERT INTO clubs (clubOId, chatRoomOId, clubIdx, clubName, commOId, docOId) VALUES (?, ?, ?, ?, ?, ?)'
-      const paramClub = [clubOId, chatRoomOId, clubIdx, clubName, commOId, docOId]
+      const queryClub = 'INSERT INTO clubs (clubOId, chatRoomOId, clubIdx, clubName, commOId) VALUES (?, ?, ?, ?, ?)'
+      const paramClub = [clubOId, chatRoomOId, clubIdx, clubName, commOId]
       await connection.execute(queryClub, paramClub)
 
       // 3. 채팅방 생성 쿼리 뙇!!
       const queryChatRoom = 'INSERT INTO chatRooms (chatRoomOId, clubOId) VALUES (?, ?)'
       const paramChatRoom = [chatRoomOId, clubOId]
       await connection.execute(queryChatRoom, paramChatRoom)
-
-      // 4. 클럽 문서 생성 쿼리 뙇!!
-      const queryDoc = 'INSERT INTO docs (docOId, clubOId) VALUES (?, ?)'
-      const paramDoc = [docOId, clubOId]
-      await connection.execute(queryDoc, paramDoc)
 
       // 5. ClubType 형태로 반환 뙇!!
       const club: T.ClubType = {
@@ -109,10 +91,6 @@ export class ClubDBService {
       const queryDeleteChatRoom = 'DELETE FROM chatRooms WHERE chatRoomOId = ?'
       const paramDeleteChatRoom = [chatRoomOId]
       await connection.execute(queryDeleteChatRoom, paramDeleteChatRoom)
-
-      const queryDeleteDoc = 'DELETE FROM docs WHERE docOId = ?'
-      const paramDeleteDoc = [docOId]
-      await connection.execute(queryDeleteDoc, paramDeleteDoc)
 
       const queryDelete = 'DELETE FROM clubs WHERE clubOId = ?'
       const paramDelete = [clubOId]
