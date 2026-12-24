@@ -5,8 +5,8 @@
   display: flex;
   flex-direction: column;
 
-  height: 100%;
-  overflow-x: hidden; // Lefter가 화면 밖으로 나갈 때 가로 스크롤 방지
+  height: 100vh;
+  overflow: hidden; // Lefter가 화면 밖으로 나갈 때 가로 스크롤 방지, 본문만 스크롤
 
   width: 1904px;
 
@@ -15,6 +15,7 @@
 
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
 
     height: fit-content;
 
@@ -27,9 +28,10 @@
     align-items: center;
 
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
 
-    height: 800px;
+    min-height: 0;
     overflow-x: hidden; // Lefter가 Body 영역을 넘어가도 스크롤 생성 방지
     overflow-y: auto;
 
@@ -46,8 +48,7 @@
 
     display: flex;
     flex-direction: column;
-
-    margin-top: auto;
+    flex-shrink: 0;
 
     padding-top: 16px;
     padding-bottom: 16px;
