@@ -148,14 +148,14 @@ export class AdminCommPortService {
    */
   async addCommUser(jwtPayload: JwtPayloadType, data: HTTP.AddCommUserDataType) {
     const where = `/admin/community/addCommUser`
-    const {commOId, userId, password} = data
+    const {commOId, userId, userName, password} = data
 
     try {
       // 1. 권한 췍!!
       await this.dbHubService.checkUserAdmin(where, jwtPayload)
 
       // 2. 유저 생성 뙇!!
-      const dto: DTO.CreateUserDTO = {commOId, userId, password}
+      const dto: DTO.CreateUserDTO = {commOId, userId, userName, password}
       await this.dbHubService.createUser(where, dto)
 
       // 3. 공동체 읽기 뙇!!
@@ -198,14 +198,14 @@ export class AdminCommPortService {
    */
   async modifyCommUser(jwtPayload: JwtPayloadType, data: HTTP.ModifyCommUserDataType) {
     const where = `/admin/community/modifyCommUser`
-    const {userOId, newUserId, newPassword, newCommAuth} = data
+    const {userOId, newUserId, newUserName, newPassword, newCommAuth} = data
 
     try {
       // 1. 권한 췍!!
       await this.dbHubService.checkUserAdmin(where, jwtPayload)
 
       // 2. 유저 수정 뙇!!
-      const dto: DTO.UpdateUserDTO = {userOId, newUserId, newPassword, newCommAuth}
+      const dto: DTO.UpdateUserDTO = {userOId, newUserId, newUserName, newPassword, newCommAuth}
       await this.dbHubService.updateUser(where, dto)
 
       // 3. 유저 읽기 뙇!!

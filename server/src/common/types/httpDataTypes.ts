@@ -20,6 +20,7 @@ export type AddCommunityDataType = {
 export type AddCommUserDataType = {
   commOId: string
   userId: string
+  userName: string
   password: string
 }
 
@@ -57,6 +58,7 @@ export type ModifyCommDocDataType = {
 export type ModifyCommUserDataType = {
   userOId: string
   newUserId: string
+  newUserName: string
   newPassword: string
   newCommAuth: number
 }

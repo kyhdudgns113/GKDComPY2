@@ -69,6 +69,8 @@ export class ClientCommPortService {
    *     + 공동체의 OId
    * - userId: string
    *     + 새로 만들 유저의 ID
+   * - userName: string
+   *     + 새로 만들 유저의 닉네임
    * - password: string
    *     + 새로 만들 유저의 비밀번호
    *
@@ -84,14 +86,14 @@ export class ClientCommPortService {
    */
   async addCommUser(jwtPayload: T.JwtPayloadType, data: HTTP.AddCommUserDataType) {
     const where = `/client/community/addCommUser`
-    const {commOId, userId, password} = data
+    const {commOId, userId, userName, password} = data
 
     try {
       // 1. 권한 췍!!
       await this.dbHubService.checkAuth_CommWrite(where, jwtPayload, commOId)
 
       // 2. 유저 생성 뙇!!
-      const dto: DTO.CreateUserDTO = {commOId, userId, password}
+      const dto: DTO.CreateUserDTO = {commOId, userId, userName, password}
       await this.dbHubService.createUser(where, dto)
 
       // 3. 공동체 유저 배열 읽기 뙇!!
@@ -162,23 +164,29 @@ export class ClientCommPortService {
    * 입력값
    * - userOId: string
    *     + 수정할 유저의 OId
-   * - newUserId: string
-   *     + 유저의 새로운 ID
+   * - newUserName: string
+   *     + 유저의 새로운 닉네임. 본인만 변경 가능
    * - newPassword: string
    *     + 유저의 새로운 비밀번호
-   * - newCommAuth: number
-   *     + 유저의 새로운 권한값
+   *
+   * 클라이언트에서는 userId, commAuth 를 바꾸지 않는다.
+   * 다른 유저는 AUTH_GOLD 이상이 비밀번호만 바꿀 수 있다.
    */
   async modifyCommUser(jwtPayload: T.JwtPayloadType, data: HTTP.ModifyCommUserDataType) {
     const where = `/client/community/modifyCommUser`
-    const {userOId, newUserId, newPassword, newCommAuth} = data
+    const {userOId, newUserName, newPassword} = data
 
     try {
       // 1. 권한 췍!!
       const {targetUserCommunity: community} = await this.dbHubService.checkAuth_UserWrite(where, jwtPayload, userOId)
+      const isSelf = jwtPayload.userOId === userOId
 
       // 2. 유저 수정 뙇!!
-      const dto: DTO.UpdateUserDTO = {userOId, newUserId, newPassword, newCommAuth}
+      const dto: DTO.UpdateUserDTO = {
+        userOId,
+        newPassword,
+        newUserName: isSelf ? newUserName : undefined
+      }
       await this.dbHubService.updateUser(where, dto)
 
       // 3. 공동체 유저 배열 읽기 뙇!!

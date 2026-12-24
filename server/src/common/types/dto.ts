@@ -45,6 +45,7 @@ export type CreateUserAdminDTO = {
 export type CreateUserDTO = {
   commOId: string
   userId: string
+  userName: string
   password: string
 }
 
@@ -107,9 +108,10 @@ export type UpdateMemberInfoDTO = {
 
 export type UpdateUserDTO = {
   userOId: string
-  newUserId: string
-  newPassword: string
-  newCommAuth: number
+  newUserId?: string
+  newUserName?: string
+  newPassword?: string
+  newCommAuth?: number | null
 }
 
 export type UpdateDateInfoDTO = {
