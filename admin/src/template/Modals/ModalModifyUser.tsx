@@ -17,6 +17,7 @@ export const ModalModifyUser: FC<ModalModifyUserProps> = ({className, style, ...
   const {modifyCommunityUser} = useCommunityCallbacksContext()
 
   const [newUserId, setNewUserId] = useState<string>('')
+  const [newUserName, setNewUserName] = useState<string>('')
   const [newPassword, setNewPassword] = useState<string>('')
   const [newCommAuth, setNewCommAuth] = useState<number>(AUTH_NORMAL)
 
@@ -24,33 +25,36 @@ export const ModalModifyUser: FC<ModalModifyUserProps> = ({className, style, ...
   const selectedUser = useAppSelector(selectSelectedUser)
 
   const onSubmit = useCallback(
-    (user: UserType, newUserId: string, newPassword: string, newCommAuth: number) => (e: FormEvent<HTMLFormElement>) => {
-      e.preventDefault()
-      e.stopPropagation()
+    (user: UserType, newUserId: string, newUserName: string, newPassword: string, newCommAuth: number) =>
+      (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        e.stopPropagation()
 
-      const isSameUserId = !newUserId || newUserId === user.userId
-      const isSamePassword = !newPassword
-      const isSameCommAuth = newCommAuth === user.commAuth
+        const isSameUserId = !newUserId || newUserId === user.userId
+        const isSameUserName = !newUserName || newUserName === (user.userName || '')
+        const isSamePassword = !newPassword
+        const isSameCommAuth = newCommAuth === user.commAuth
 
-      if (isSameUserId && isSamePassword && isSameCommAuth) {
-        return
-      }
+        if (isSameUserId && isSameUserName && isSamePassword && isSameCommAuth) {
+          return
+        }
 
-      modifyCommunityUser(user.userOId, newUserId, newPassword, newCommAuth) // ::
-        .then(res => {
-          if (res) {
-            alert('유저 수정 성공')
-            dispatch(closeModal())
-            dispatch(unselectUser())
-          }
-        })
-    },
+        modifyCommunityUser(user.userOId, newUserId, newUserName, newPassword, newCommAuth) // ::
+          .then(res => {
+            if (res) {
+              alert('유저 수정 성공')
+              dispatch(closeModal())
+              dispatch(unselectUser())
+            }
+          })
+      },
     [modifyCommunityUser, dispatch]
   )
 
   // 초기화: useState 값들
   useEffect(() => {
     setNewUserId(selectedUser.userId)
+    setNewUserName(selectedUser.userName || '')
     setNewCommAuth(selectedUser.commAuth)
   }, [selectedUser])
 
@@ -67,8 +71,11 @@ export const ModalModifyUser: FC<ModalModifyUserProps> = ({className, style, ...
       {/* 1. 타이틀 */}
       <p className="_title_modal">유저 수정</p>
 
-      {/* 2. 유저 수정 Form (ID, PW) */}
-      <form className="_form_modify_user" onSubmit={onSubmit(selectedUser, newUserId, newPassword, newCommAuth)}>
+      {/* 2. 유저 수정 Form (ID, 닉네임, PW) */}
+      <form
+        className="_form_modify_user"
+        onSubmit={onSubmit(selectedUser, newUserId, newUserName, newPassword, newCommAuth)}
+      >
         <div className="_label_block_form">
           <label htmlFor="userId">아이디</label>
           <input
@@ -79,6 +86,18 @@ export const ModalModifyUser: FC<ModalModifyUserProps> = ({className, style, ...
             required={true}
             type="text"
             value={newUserId}
+          />
+        </div>
+
+        <div className="_label_block_form">
+          <label htmlFor="userName">닉네임</label>
+          <input
+            className="_input_userName_form"
+            id="userName_modal"
+            onChange={e => setNewUserName(e.currentTarget.value)}
+            placeholder="입력 안하면 안바뀝니다"
+            type="text"
+            value={newUserName}
           />
         </div>
 

@@ -25,7 +25,7 @@ export const UserRowGroup: FC<UserRowGroupProps> = ({user, className, style, ...
     (user: UserType) => (e: MouseEvent<HTMLSpanElement>) => {
       e.stopPropagation()
 
-      if (confirm(`${user.userId} 유저를 삭제하시겠습니까?`)) {
+      if (confirm(`${user.userName || user.userId} 유저를 삭제하시겠습니까?`)) {
         deleteCommunityUser(user.userOId)
       }
     },
@@ -68,7 +68,7 @@ export const UserRowGroup: FC<UserRowGroupProps> = ({user, className, style, ...
       style={style}
       {...props} // ::
     >
-      <p className="_title_group">{user.userId}</p>
+      <p className="_title_group">{user.userName || user.userId}</p>
       {user.commAuth !== AUTH_NORMAL && <Icon iconName="crown" className={`_crown_icon ${crownColor}`} />}
 
       <Icon iconName="cancel" className="_delete_icon" onClick={onClickDeleteUser(user)} />

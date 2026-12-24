@@ -26,4 +26,5 @@ export type UserType = {
   commOId: string
   userOId: string
   userId: string
+  userName: string | null
 }
