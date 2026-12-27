@@ -3,6 +3,8 @@
 .Template {
   .Lefter {
     .LefterToggle_Button {
+      pointer-events: auto;
+
       background-color: white;
       border-color: v.$SAKURA_BORDER;
       border-radius: 50%;

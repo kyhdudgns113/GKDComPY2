@@ -13,9 +13,10 @@ import type {ClubType} from '@shareType'
 
 type ClubRowProps = DivCommonProps & {
   club: ClubType
+  showRecord?: boolean
 }
 
-export const ClubRow: FC<ClubRowProps> = ({club, className, style, ...props}) => {
+export const ClubRow: FC<ClubRowProps> = ({club, showRecord = true, className, style, ...props}) => {
   const {clubOpened} = useClubStates()
 
   const [isOpen, setIsOpen] = useState<boolean>(false)
@@ -55,7 +56,7 @@ export const ClubRow: FC<ClubRowProps> = ({club, className, style, ...props}) =>
 
       {isOpen && <ClubRowDiscuss club={club} />}
       {isOpen && <ClubRowMember club={club} />}
-      {isOpen && <ClubRowRecord club={club} />}
+      {isOpen && showRecord && <ClubRowRecord club={club} />}
     </div>
   )
 }
