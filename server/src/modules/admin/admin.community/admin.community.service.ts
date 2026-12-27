@@ -53,6 +53,18 @@ export class AdminCommunityService {
 
   // PUT AREA:
 
+  async modifyCommunity(jwtPayload: JwtPayloadType, data: HTTP.ModifyCommunityDataType) {
+    try {
+      const {community} = await this.portService.modifyCommunity(jwtPayload, data)
+      return {ok: true, body: {community}, gkdErrMsg: '', statusCode: 200}
+      // ::
+    } catch (errObj: any) {
+      // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/modifyCommunity', jwtPayload.userOId, errObj)
+      return U.getFailResponse(errObj)
+    }
+  }
+
   async modifyCommUser(jwtPayload: JwtPayloadType, data: HTTP.ModifyCommUserDataType) {
     try {
       const {user} = await this.portService.modifyCommUser(jwtPayload, data)

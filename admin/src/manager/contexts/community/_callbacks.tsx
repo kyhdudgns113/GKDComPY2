@@ -1,6 +1,6 @@
 import {createContext, useCallback, useContext} from 'react'
 import {useDispatch} from 'react-redux'
-import {modifyCommunity, modifyCommUser, setCommunityArr, setCommUserArr, setCommClubArr} from '@store'
+import {modifyCommunity as modifyCommunityAction, modifyCommUser, setCommunityArr, setCommUserArr, setCommClubArr} from '@store'
 
 import type {FC, PropsWithChildren} from 'react'
 
@@ -14,6 +14,7 @@ type ContextType = {
   addCommunityClub: (commOId: string, clubName: string) => Promise<boolean>
   addCommunityUser: (commOId: string, userId: string, userName: string, password: string) => Promise<boolean>
 
+  modifyCommunity: (commOId: string, commName: string, maxUsers: number, maxClubs: number) => Promise<boolean>
   modifyCommunityUser: (
     userOId: string,
     newUserId: string,
@@ -34,6 +35,7 @@ export const CommunityCallbacksContext = createContext<ContextType>({
   addCommunityClub: () => Promise.resolve(false),
   addCommunityUser: () => Promise.resolve(false),
 
+  modifyCommunity: () => Promise.resolve(false),
   modifyCommunityUser: () => Promise.resolve(false),
 
   loadCommArr: () => Promise.resolve(false),
@@ -119,7 +121,7 @@ export const CommunityCallbacksProvider: FC<PropsWithChildren> = ({children}) =>
 
           if (ok) {
             const {community} = body
-            dispatch(modifyCommunity(community))
+            dispatch(modifyCommunityAction(community))
             return true
           } // ::
           else {
@@ -136,6 +138,33 @@ export const CommunityCallbacksProvider: FC<PropsWithChildren> = ({children}) =>
   )
 
   // PUT AREA:
+
+  const modifyCommunity = useCallback(
+    async (commOId: string, commName: string, maxUsers: number, maxClubs: number) => {
+      const url = `/admin/community/modifyCommunity`
+      const data: HTTP.ModifyCommunityDataType = {commOId, commName, maxUsers, maxClubs}
+
+      return F.putWithJwt(url, data)
+        .then(res => res.json())
+        .then(res => {
+          const {ok, body, statusCode, gkdErrMsg, message} = res
+          if (ok) {
+            const {community} = body
+            dispatch(modifyCommunityAction(community))
+            return true
+          } // ::
+          else {
+            U.alertErrMsg(url, statusCode, gkdErrMsg, message)
+            return false
+          }
+        })
+        .catch(errObj => {
+          U.alertErrors(url, errObj)
+          return false
+        })
+    },
+    [dispatch]
+  )
 
   const modifyCommunityUser = useCallback(
     async (userOId: string, newUserId: string, newUserName: string, newPassword: string, newCommAuth: number) => {
@@ -274,6 +303,7 @@ export const CommunityCallbacksProvider: FC<PropsWithChildren> = ({children}) =>
     addCommunityClub,
     addCommunityUser,
 
+    modifyCommunity,
     modifyCommunityUser,
 
     loadCommArr,

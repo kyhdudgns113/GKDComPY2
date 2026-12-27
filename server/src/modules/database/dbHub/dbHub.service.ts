@@ -165,6 +165,16 @@ export class DBHubService {
     }
   }
 
+  async updateCommunity(where: string, dto: DTO.UpdateCommunityDTO) {
+    try {
+      await this.communityDBService.updateCommunity(where, dto)
+      // ::
+    } catch (errObj) {
+      // ::
+      throw errObj
+    }
+  }
+
   // AREA4: DailyRecord Area
 
   async createOrUpdateDailyRecord(where: string, dto: DTO.CreateOrUpdateDailyRecordDTO) {

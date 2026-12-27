@@ -62,6 +62,13 @@ export type ModifyCommClubDataType = {
   newClubName: string
 }
 
+export type ModifyCommunityDataType = {
+  commOId: string
+  commName: string
+  maxUsers: number
+  maxClubs: number
+}
+
 export type ModifyCommentDataType = {
   commentOId: string
   contents: string

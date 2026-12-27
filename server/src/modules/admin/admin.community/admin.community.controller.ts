@@ -36,6 +36,14 @@ export class AdminCommunityController {
   }
 
   // PUT AREA:
+  @Put('/modifyCommunity')
+  @UseGuards(CheckAdminGuard)
+  async modifyCommunity(@Headers() headers: any, @Body() data: HTTP.ModifyCommunityDataType) {
+    const {jwtFromServer, jwtPayload} = headers
+    const {ok, body, gkdErrMsg, statusCode} = await this.adminCommunityService.modifyCommunity(jwtPayload, data)
+    return {ok, body, gkdErrMsg, statusCode, jwtFromServer}
+  }
+
   @Put('/modifyCommUser')
   @UseGuards(CheckAdminGuard)
   async modifyCommUser(@Headers() headers: any, @Body() data: HTTP.ModifyCommUserDataType) {

@@ -250,4 +250,37 @@ export class CommunityDBService {
       connection.release()
     }
   }
+
+  async updateCommunity(where: string, dto: DTO.UpdateCommunityDTO) {
+    /**
+     * updateCommunity
+     * - 공동체 이름, 최대 유저 수, 최대 클럽 수를 수정한다.
+     */
+    const {commOId, commName, maxUsers, maxClubs} = dto
+    const connection = await this.dbService.getConnection()
+
+    try {
+      const queryUpdate = 'UPDATE communities SET commName = ?, maxUsers = ?, maxClubs = ? WHERE commOId = ?'
+      const paramUpdate = [commName, maxUsers, maxClubs, commOId]
+      await connection.execute(queryUpdate, paramUpdate)
+      // ::
+    } catch (errObj) {
+      // ::
+      if (errObj.errno === 1062) {
+        throw {
+          gkd: {duplicate: `공동체 이름 중복임. ${commName} 이미 있음`},
+          gkdErrCode: 'COMMUNITYDB_UPDATE_COMMUNITY_DUPLICATE',
+          gkdErrMsg: `공동체 이름 중복임. ${commName} 이미 있음`,
+          gkdStatus: {commOId, commName},
+          statusCode: 400,
+          where
+        } as T.ErrorObjType
+      }
+      throw errObj
+      // ::
+    } finally {
+      // ::
+      connection.release()
+    }
+  }
 }

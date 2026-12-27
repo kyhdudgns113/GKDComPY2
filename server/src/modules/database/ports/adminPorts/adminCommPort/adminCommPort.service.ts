@@ -175,6 +175,104 @@ export class AdminCommPortService {
   // PUT AREA:
 
   /**
+   * modifyCommunity
+   * - 공동체 이름, 최대 유저 수, 최대 클럽 수를 수정한다.
+   *
+   * 입력값
+   * - commOId: string
+   *     + 수정할 공동체의 OId
+   * - commName: string
+   *     + 공동체의 새로운 이름
+   * - maxUsers: number
+   *     + 공동체의 새로운 최대 유저 수
+   * - maxClubs: number
+   *     + 공동체의 새로운 최대 클럽 수
+   *
+   * 출력값
+   * - community: T.CommunityType
+   *     + 수정된 공동체 정보
+   *
+   * 작동 순서
+   * 1. 권한 췍!!
+   * 2. 공동체 존재하는지 췍!!
+   * 3. 이름 길이 췍!!
+   * 4. 최대 유저/클럽 수 췍!!
+   * 5. 공동체 수정 뙇!!
+   * 6. 공동체 읽기 뙇!!
+   * 7. 반환 뙇!!
+   */
+  async modifyCommunity(jwtPayload: JwtPayloadType, data: HTTP.ModifyCommunityDataType) {
+    const where = `/admin/community/modifyCommunity`
+    const {commOId, commName, maxUsers, maxClubs} = data
+
+    try {
+      // 1. 권한 췍!!
+      await this.dbHubService.checkUserAdmin(where, jwtPayload)
+
+      // 2. 공동체 존재하는지 췍!!
+      const {community: prevCommunity} = await this.dbHubService.readCommunityByCommOId(where, commOId)
+      if (!prevCommunity) {
+        throw {
+          gkd: {communityErr: `공동체가 존재하지 않음`},
+          gkdErrCode: 'ADMIN_MODIFY_COMMUNITY_NO_COMMUNITY',
+          gkdErrMsg: `공동체가 존재하지 않음`,
+          gkdStatus: {commOId},
+          statusCode: 400,
+          where
+        } as T.ErrorObjType
+      }
+
+      // 3. 이름 길이 췍!!
+      if (commName.trim().length < 1 || commName.length > COMM_NAME_LENGTH_MAX) {
+        throw {
+          gkd: {commName: `이름 길이 오류`},
+          gkdErrCode: 'ADMIN_COMM_MODIFY_NAME_LENGTH_ERROR',
+          gkdErrMsg: `이름 길이 오류. 공백만 있거나 비어있으면 안되고, ${COMM_NAME_LENGTH_MAX}자 이하여야 합니다.`,
+          gkdStatus: {commName, length: commName.length},
+          statusCode: 400,
+          where
+        } as T.ErrorObjType
+      }
+
+      // 4. 최대 유저/클럽 수 췍!!
+      if (!Number.isInteger(maxUsers) || maxUsers < 1) {
+        throw {
+          gkd: {maxUsers: `최대 유저 수 오류`},
+          gkdErrCode: 'ADMIN_COMM_MODIFY_MAX_USERS_ERROR',
+          gkdErrMsg: `최대 유저 수는 1 이상의 정수여야 합니다.`,
+          gkdStatus: {maxUsers},
+          statusCode: 400,
+          where
+        } as T.ErrorObjType
+      }
+      if (!Number.isInteger(maxClubs) || maxClubs < 1) {
+        throw {
+          gkd: {maxClubs: `최대 클럽 수 오류`},
+          gkdErrCode: 'ADMIN_COMM_MODIFY_MAX_CLUBS_ERROR',
+          gkdErrMsg: `최대 클럽 수는 1 이상의 정수여야 합니다.`,
+          gkdStatus: {maxClubs},
+          statusCode: 400,
+          where
+        } as T.ErrorObjType
+      }
+
+      // 5. 공동체 수정 뙇!!
+      const dto: DTO.UpdateCommunityDTO = {commOId, commName, maxUsers, maxClubs}
+      await this.dbHubService.updateCommunity(where, dto)
+
+      // 6. 공동체 읽기 뙇!!
+      const {community} = await this.dbHubService.readCommunityByCommOId(where, commOId)
+
+      // 7. 반환 뙇!!
+      return {community}
+      // ::
+    } catch (errObj) {
+      // ::
+      throw errObj
+    }
+  }
+
+  /**
    * modifyCommUser
    * - 공동체 유저 수정 함수
    *
