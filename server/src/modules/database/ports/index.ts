@@ -1,4 +1,5 @@
 export * from './adminPorts'
 export * from './clientPorts'
 export * from './jwtPort'
+export * from './loggerPort'
 export * from './socketPort'

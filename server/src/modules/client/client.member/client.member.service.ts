@@ -2,6 +2,7 @@ import {Injectable} from '@nestjs/common'
 import {JwtPayloadType} from '@type'
 import {ClientMemberPortService} from '@modules/database'
 import {GKDJwtService} from '@modules/gkdJwt'
+import {LoggerService} from '@modules/logger'
 
 import * as HTTP from '@httpDataType'
 import * as T from '@type'
@@ -11,6 +12,7 @@ import * as U from '@util'
 export class ClientMemberService {
   constructor(
     private readonly jwtService: GKDJwtService,
+    private readonly loggerService: LoggerService,
     private readonly portService: ClientMemberPortService
   ) {}
 
@@ -23,6 +25,7 @@ export class ClientMemberService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/member/addClubMember', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -36,6 +39,7 @@ export class ClientMemberService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/member/modifyMemberCard', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -47,6 +51,7 @@ export class ClientMemberService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/member/moveClubMember', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -58,6 +63,7 @@ export class ClientMemberService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/member/saveClubMemberInfo', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -69,6 +75,7 @@ export class ClientMemberService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/member/saveEMembers', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -82,6 +89,7 @@ export class ClientMemberService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/member/loadClubMemberArr', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -93,6 +101,7 @@ export class ClientMemberService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/member/loadMemberDeck', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -104,6 +113,7 @@ export class ClientMemberService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/member/loadEMembers', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -117,6 +127,7 @@ export class ClientMemberService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/member/removeClubMember', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }

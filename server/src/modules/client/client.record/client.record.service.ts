@@ -2,6 +2,7 @@ import {Injectable} from '@nestjs/common'
 import {JwtPayloadType} from '@type'
 import {ClientRecordPortService} from '@modules/database'
 import {GKDJwtService} from '@modules/gkdJwt'
+import {LoggerService} from '@modules/logger'
 
 import * as HTTP from '@httpDataType'
 import * as T from '@type'
@@ -11,6 +12,7 @@ import * as U from '@util'
 export class ClientRecordService {
   constructor(
     private readonly jwtService: GKDJwtService,
+    private readonly loggerService: LoggerService,
     private readonly portService: ClientRecordPortService
   ) {}
 
@@ -23,6 +25,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/addNextWeek', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -34,6 +37,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/addPrevWeek', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -45,6 +49,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/addRowMember', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -58,6 +63,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/loadClubWeekRowArr', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -70,6 +76,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/loadMemberRecentRecord', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -81,6 +88,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/loadWeeklyRecordInfo', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -94,6 +102,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/modifyDailyInfo', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -105,6 +114,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/modifyRowMemberInfo', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -116,6 +126,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/modifyWeeklyInfo', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -127,6 +138,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/writeDailyRecord', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -140,6 +152,7 @@ export class ClientRecordService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/record/removeWeekRow', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }

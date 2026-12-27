@@ -12,6 +12,7 @@ import * as P from './ports'
     P.AdminPortsModule,
     P.ClientPortsModule,
     P.JwtPortModule,
+    P.LoggerPortModule,
     P.SocketPortModule
   ],
   controllers: [],
@@ -26,6 +27,7 @@ import * as P from './ports'
     P.ClientMemberPortService,
     P.ClientRecordPortService,
     P.JwtPortService,
+    P.LoggerPortService,
     P.SocketPortService
   ],
   exports: [
@@ -39,6 +41,7 @@ import * as P from './ports'
     P.ClientMemberPortService,
     P.ClientRecordPortService,
     P.JwtPortService,
+    P.LoggerPortService,
     P.SocketPortService
   ]
 })

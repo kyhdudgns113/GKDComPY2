@@ -3,6 +3,7 @@ import {Injectable} from '@nestjs/common'
 import * as DTO from '@dto'
 import * as T from '@type'
 import * as TB from '../_tables'
+import {LogDBService} from '../_schemas'
 import {AUTH_ADMIN, AUTH_GOLD, AUTH_NORMAL, AUTH_SILVER} from '@secret'
 
 /**
@@ -27,6 +28,7 @@ export class DBHubService {
     private readonly commentDBService: TB.CommentDBService,
 
     private readonly eMemberDBService: TB.EMemberDBService,
+    private readonly logDBService: LogDBService,
     private readonly memberDBService: TB.MemberDBService,
     private readonly userDBService: TB.UserDBService,
     private readonly weekRecordDBService: TB.WeekRecordDBService
@@ -1309,6 +1311,49 @@ export class DBHubService {
       }
 
       return {user, weekRow, club}
+      // ::
+    } catch (errObj) {
+      // ::
+      throw errObj
+    }
+  }
+
+  // AREA: Logger
+
+  async createLog(where: string, userOId: string, userId: string, gkdLog: string, gkdStatus: Object) {
+    try {
+      await this.logDBService.createLog(where, userOId, userId, gkdLog, gkdStatus)
+      // ::
+    } catch (errObj) {
+      // ::
+      throw errObj
+    }
+  }
+
+  async createGKDErr(where: string, userOId: string, userId: string, errObj: any) {
+    try {
+      await this.logDBService.createGKDErr(where, userOId, userId, errObj)
+      // ::
+    } catch (saveErrObj) {
+      // ::
+      throw saveErrObj
+    }
+  }
+
+  async createGKDErrObj(where: string, userOId: string, userId: string, gkdErrObj: Object) {
+    try {
+      await this.logDBService.createGKDErrObj(where, userOId, userId, gkdErrObj)
+      // ::
+    } catch (errObj) {
+      // ::
+      throw errObj
+    }
+  }
+
+  async readLogsArr() {
+    try {
+      const {logsArr} = await this.logDBService.readLogsArr()
+      return {logsArr}
       // ::
     } catch (errObj) {
       // ::

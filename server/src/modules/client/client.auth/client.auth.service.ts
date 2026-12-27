@@ -2,6 +2,7 @@ import {Injectable} from '@nestjs/common'
 import {JwtPayloadType} from '@type'
 import {ClientAuthPortService} from '@modules/database'
 import {GKDJwtService} from '@modules/gkdJwt'
+import {LoggerService} from '@modules/logger'
 
 import * as HTTP from '@httpDataType'
 import * as T from '@type'
@@ -11,6 +12,7 @@ import * as U from '@util'
 export class ClientAuthService {
   constructor(
     private readonly jwtService: GKDJwtService,
+    private readonly loggerService: LoggerService,
     private readonly portService: ClientAuthPortService
   ) {}
 
@@ -40,11 +42,12 @@ export class ClientAuthService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/auth/signIn', '', errObj, data.userId)
       return U.getFailResponse(errObj)
     }
   }
 
-  async refreshToken(jwtPayload: T.JwtPayloadType) {
+  async refreshToken(jwtPayload: JwtPayloadType) {
     /**
      * 이 함수는 토큰 재발급 안해도 된다.
      * - guard 가 알아서 재발급 해줌.
@@ -56,6 +59,7 @@ export class ClientAuthService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/auth/refreshToken', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }

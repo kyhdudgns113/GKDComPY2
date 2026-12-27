@@ -1,7 +1,7 @@
 import {Module} from '@nestjs/common'
 import {DBHubService} from './dbHub.service'
-
 import * as TB from '../_tables'
+import * as SC from '../_schemas'
 
 @Module({
   imports: [
@@ -12,6 +12,7 @@ import * as TB from '../_tables'
     TB.PostDBModule,
     TB.CommentDBModule,
     TB.EMemberDBModule,
+    SC.LogDBModule,
     TB.MemberDBModule,
     TB.UserDBModule,
     TB.WeekRecordDBModule

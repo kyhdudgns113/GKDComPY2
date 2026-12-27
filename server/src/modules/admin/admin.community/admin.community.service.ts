@@ -1,13 +1,17 @@
 import {AdminCommPortService} from '@modules/database'
 import {Injectable} from '@nestjs/common'
 import {JwtPayloadType} from '@type'
+import {LoggerService} from '@modules/logger'
 
 import * as HTTP from '@httpDataType'
 import * as U from '@util'
 
 @Injectable()
 export class AdminCommunityService {
-  constructor(private readonly portService: AdminCommPortService) {}
+  constructor(
+    private readonly portService: AdminCommPortService,
+    private readonly loggerService: LoggerService
+  ) {}
 
   // POST AREA:
 
@@ -18,6 +22,7 @@ export class AdminCommunityService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/addCommunity', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -29,6 +34,7 @@ export class AdminCommunityService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/addCommClub', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -40,6 +46,7 @@ export class AdminCommunityService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/addCommUser', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -53,6 +60,7 @@ export class AdminCommunityService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/modifyCommUser', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -66,6 +74,7 @@ export class AdminCommunityService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/loadCommArr', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -77,6 +86,7 @@ export class AdminCommunityService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/loadCommClubArr', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -88,6 +98,7 @@ export class AdminCommunityService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/loadCommUserArr', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -101,6 +112,7 @@ export class AdminCommunityService {
       // ::
     } catch (errObj) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/deleteCommUser', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
