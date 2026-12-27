@@ -23,6 +23,10 @@ $LEFTER_WIDTH: 220px;
 
     z-index: 20;
 
+    &._close {
+      pointer-events: none;
+    }
+
     ._container_lefter {
       background-color: v.$SAKURA_BG;
 
