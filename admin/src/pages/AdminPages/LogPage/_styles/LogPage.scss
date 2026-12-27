@@ -1,0 +1,35 @@
+$Width_Page_Container: 1200px;
+
+.Template {
+  .Body {
+    .Log_Page {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+
+      height: fit-content;
+
+      width: 100%;
+
+      ._title_page {
+        cursor: pointer;
+        font-size: 32px;
+        font-weight: 700;
+        user-select: none;
+      }
+
+      ._page_container {
+        display: flex;
+        flex-direction: row;
+
+        height: fit-content;
+
+        margin-left: 300px;
+        margin-right: 24px;
+        margin-top: 24px;
+        max-width: $Width_Page_Container;
+        width: calc(100% - 324px);
+      }
+    }
+  }
+}

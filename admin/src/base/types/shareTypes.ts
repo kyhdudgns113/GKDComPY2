@@ -12,6 +12,22 @@ export type ClubType = {
   commOId: string
 }
 
+export type LogType = {
+  date: Date
+  dateValue: number
+  errObj: any
+  gkd: any
+  gkdErrCode: string
+  gkdErrMsg: string
+  gkdLog: string
+  gkdStatus: any
+  logOId: string
+  statusCode: number
+  userId: string
+  userOId: string
+  where: string
+}
+
 export type CommunityType = {
   banClubOId: string // 탈퇴멤버 모아둔 더미클럽
   commOId: string

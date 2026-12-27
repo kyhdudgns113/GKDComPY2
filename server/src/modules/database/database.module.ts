@@ -19,6 +19,7 @@ import * as P from './ports'
   providers: [
     P.AdminAuthPortService, // ::
     P.AdminCommPortService,
+    P.AdminLogPortService,
     P.ClientAuthPortService,
     P.ClientChatPortService,
     P.ClientClubPortService,
@@ -33,6 +34,7 @@ import * as P from './ports'
   exports: [
     P.AdminAuthPortService, // ::
     P.AdminCommPortService,
+    P.AdminLogPortService,
     P.ClientAuthPortService,
     P.ClientChatPortService,
     P.ClientClubPortService,

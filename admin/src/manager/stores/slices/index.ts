@@ -1,4 +1,5 @@
 export * from './CommunitySlice'
 export * from './LefterSlice'
+export * from './LogSlice'
 export * from './ModalSlice'
 export * from './TestSlice'
