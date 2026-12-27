@@ -110,7 +110,13 @@ export const renderListPreviewMarkdown = (contents: string) => {
     }
 
     closeList()
-    html.push(`<p>${escapeHtml(line)}</p>`)
+
+    if (/^###\s+/.test(line) || /^##\s+/.test(line) || /^#\s+/.test(line)) {
+      html.push(`<p>${escapeHtml(line.replace(/^#{1,3}\s+/, ''))}</p>`)
+    } // ::
+    else {
+      html.push(`<p>${escapeHtml(line)}</p>`)
+    }
   }
 
   closeList()
