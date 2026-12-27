@@ -24,7 +24,7 @@ export class ClientAuthService {
       // 2. 빈 user 가 오는 경우는 없다
       if (!user) {
         throw {
-          gkd: {user: `왜 user 가 비어있지?`},
+          gkd: {user: `왜 user 가 비어있지?`, userId: data.userId},
           gkdErrCode: 'CLIENT_SIGNIN_EMPTY_USER',
           gkdErrMsg: `왜 user 가 비어있지?`,
           gkdStatus: {userId: data.userId},
@@ -40,7 +40,7 @@ export class ClientAuthService {
 
       return {ok: true, body: {user}, gkdErrMsg: '', statusCode: 200, jwtFromServer}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
       await this.loggerService.createErrLog(errObj?.where || '/client/auth/signIn', '', errObj, data.userId)
       return U.getFailResponse(errObj)
@@ -57,9 +57,8 @@ export class ClientAuthService {
       const {user} = await this.portService.refreshToken(jwtPayload)
       return {ok: true, body: {user}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
-      await this.loggerService.createErrLog(errObj?.where || '/client/auth/refreshToken', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }

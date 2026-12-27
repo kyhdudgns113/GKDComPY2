@@ -19,7 +19,7 @@ export class ClientChatService {
       const {chatArr} = await this.portService.loadClubChatArr(jwtPayload, clubOId, lastChatIdx)
       return {ok: true, body: {chatArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
       await this.loggerService.createErrLog(errObj?.where || '/client/chat/loadClubChatArr', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
