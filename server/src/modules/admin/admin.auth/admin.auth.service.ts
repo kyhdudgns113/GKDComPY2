@@ -75,7 +75,7 @@ export class AdminAuthService {
       // ::
     } catch (errObj: any) {
       // ::
-      await this.loggerService.createErrLog(errObj?.where || '/admin/auth/refreshToken', jwtPayload.userOId, errObj)
+      // await this.loggerService.createErrLog(errObj?.where || '/admin/auth/refreshToken', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
