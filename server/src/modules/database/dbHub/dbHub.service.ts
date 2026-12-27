@@ -1340,16 +1340,6 @@ export class DBHubService {
     }
   }
 
-  async createGKDErrObj(where: string, userOId: string, userId: string, gkdErrObj: Object) {
-    try {
-      await this.logDBService.createGKDErrObj(where, userOId, userId, gkdErrObj)
-      // ::
-    } catch (errObj) {
-      // ::
-      throw errObj
-    }
-  }
-
   async readLogsArr() {
     try {
       const {logsArr} = await this.logDBService.readLogsArr()

@@ -47,7 +47,7 @@ export class LoggerPortService {
 
       await this.dbHubService.createLog(where, userOId, userId, gkdLog, gkdStatus)
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
       throw errObj
     }
@@ -92,52 +92,7 @@ export class LoggerPortService {
 
       await this.dbHubService.createGKDErr(where, userOId, userId, errObj)
       // ::
-    } catch (saveErrObj) {
-      // ::
-      throw saveErrObj
-    }
-  }
-
-  /**
-   * try-catch 문에 넣되, catch 처리는 외부에서 별도로 안해도 된다.
-   */
-  async createGKDErrObj(where: string, userOId: string, gkdErrObj: Object, logInId?: string) {
-    // 로그인을 할 때는 userOId 가 당연히 없다.
-    where = where + ':createGKDErrObj'
-    try {
-      let userId = 'NULL ID'
-
-      if (userOId) {
-        const {user} = await this.dbHubService.readUserByUserOId(where, userOId)
-        if (!user) {
-          const nextGkdStatus = {userOId}
-          const gkdErrMsg = `errObj 쓰는데 ${userOId} 유저가 없어요`
-          await this.dbHubService.createGKDErr(where, userOId, 'ERROR_ID', {
-            gkd: {userOId: gkdErrMsg},
-            gkdErrCode: 'LOGGERPORT_CREATE_GKD_ERR_OBJ_NO_USER',
-            gkdErrMsg,
-            gkdStatus: nextGkdStatus,
-            statusCode: 500,
-            where
-          })
-          throw {
-            gkd: {userOId: `errObj 쓰는데 이런 유저가 없어요`},
-            gkdErrCode: 'LOGGERPORT_CREATE_GKD_ERR_OBJ_NO_USER',
-            gkdErrMsg,
-            gkdStatus: nextGkdStatus,
-            statusCode: 500,
-            where
-          } as T.ErrorObjType
-        }
-        userId = user.userId
-      } // ::
-      else if (logInId) {
-        userId = logInId
-      }
-
-      await this.dbHubService.createGKDErrObj(where, userOId, userId, gkdErrObj)
-      // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
       throw errObj
     }

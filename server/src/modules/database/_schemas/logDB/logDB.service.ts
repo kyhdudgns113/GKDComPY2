@@ -59,7 +59,7 @@ export class LogDBService {
       })
       await newLog.save()
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
       console.log(`${where}: ${userId} 의 로깅실패. 원래 메시지: ${gkdLog}`)
       Object.keys(errObj).forEach(key => {
@@ -79,52 +79,25 @@ export class LogDBService {
       const newGKDErr = new this.logModel({
         date: this.getSeoulDate(),
         dateValue: getTodayValue(),
-        where: errObj.where || where,
+        where: errObj?.where || where,
         userOId,
         userId,
-        gkd: errObj.gkd || {},
-        gkdErrCode: errObj.gkdErrCode || '',
-        gkdErrMsg: errObj.gkdErrMsg || '',
-        gkdStatus: errObj.gkdStatus || {},
-        statusCode: errObj.statusCode || 0
+        errObj: errObj?.gkd ? {} : this.toPlainErrObj(errObj),
+        gkd: errObj?.gkd || {},
+        gkdErrCode: errObj?.gkdErrCode || '',
+        gkdErrMsg: errObj?.gkdErrMsg || errObj?.message || '',
+        gkdStatus: errObj?.gkdStatus || {},
+        statusCode: errObj?.statusCode || (errObj?.gkd ? 0 : 500)
       })
       await newGKDErr.save()
       // ::
-    } catch (saveErrObj) {
+    } catch (errObj: any) {
       // ::
-      console.log(`${where}: ${userId} 의 gkdErr 로깅실패. 원래 메시지: ${errObj?.gkdErrMsg || ''}`)
-      Object.keys(saveErrObj).forEach(key => {
-        console.log(`  [${key}]: ${saveErrObj[key]}`)
+      console.log(`${where}: ${userId} 의 gkdErr 로깅실패. 원래 메시지: ${errObj?.gkdErrMsg || errObj?.message || ''}`)
+      Object.keys(errObj).forEach(key => {
+        console.log(`  [${key}]: ${errObj[key]}`)
       })
-      throw saveErrObj
-    }
-  }
-
-  /**
-   * gkd 에러가 아니라는 건 예상한 에러가 아니라는 뜻이다.
-   * gkdStatus 를 넣어줄 수 없다.
-   */
-  async createGKDErrObj(where: string, userOId: string, userId: string, gkdErrObj: any) {
-    try {
-      const newErrObj = new this.logModel({
-        date: this.getSeoulDate(),
-        dateValue: getTodayValue(),
-        where: gkdErrObj?.where || where,
-        userOId,
-        userId,
-        errObj: this.toPlainErrObj(gkdErrObj),
-        gkdErrMsg: gkdErrObj?.gkdErrMsg || gkdErrObj?.message || '',
-        statusCode: gkdErrObj?.statusCode || 500
-      })
-      await newErrObj.save()
-      // ::
-    } catch (saveErrObj) {
-      // ::
-      console.log(`${where}: ${userId} 의 errObj 로깅 실패`)
-      if (gkdErrObj && typeof gkdErrObj === 'object') {
-        Object.keys(gkdErrObj).forEach(key => console.log(`  ${key}: ${gkdErrObj[key]}`))
-      }
-      throw saveErrObj
+      throw errObj
     }
   }
 

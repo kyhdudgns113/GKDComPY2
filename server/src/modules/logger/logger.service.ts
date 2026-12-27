@@ -17,7 +17,7 @@ export class LoggerService {
         await this.portService.createLog(where, userOId, gkdLog, gkdStatus)
       }
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
       if (errObj.gkd) {
         console.log(`${where} 에서 로그 쓰는데 에러가 났어요`)
@@ -36,24 +36,14 @@ export class LoggerService {
 
   async createErrLog(where: string, userOId: string, errObj: any, logInId?: string) {
     try {
-      if (errObj?.gkd) {
-        if (logInId) {
-          await this.createGKDErr(where, userOId, errObj, logInId)
-        } // ::
-        else {
-          await this.createGKDErr(where, userOId, errObj)
-        }
+      if (logInId) {
+        await this.createGKDErr(where, userOId, errObj, logInId)
       } // ::
       else {
-        if (logInId) {
-          await this.createGKDErrObj(where, userOId, errObj, logInId)
-        } // ::
-        else {
-          await this.createGKDErrObj(where, userOId, errObj)
-        }
+        await this.createGKDErr(where, userOId, errObj)
       }
       // ::
-    } catch (saveErrObj) {
+    } catch (errObj) {
       // ::
       // DO NOTHING:
     }
@@ -71,45 +61,16 @@ export class LoggerService {
         await this.portService.createGKDErr(where, userOId, errObj)
       }
       // ::
-    } catch (saveErrObj) {
-      // ::
-      if (saveErrObj.gkd) {
-        console.log(`${where} 에서 GKDErr 쓰는데 에러가 났어요`)
-        Object.keys(saveErrObj.gkd).forEach(key => {
-          console.log(`    ${key}: ${saveErrObj.gkd[key]}`)
-        })
-      } // ::
-      else {
-        console.log(`${where} 에서 GKDErr 쓰는데 치명적인 에러가 났어요`)
-        Object.keys(saveErrObj).forEach(key => {
-          console.log(`    ${key}: ${saveErrObj[key]}`)
-        })
-      }
-    }
-  }
-
-  /**
-   * try-catch 문에 넣되, catch 처리는 외부에서 별도로 안해도 된다.
-   */
-  async createGKDErrObj(where: string, userOId: string, gkdErrObj: Object, logInId?: string) {
-    try {
-      if (logInId) {
-        await this.portService.createGKDErrObj(where, userOId, gkdErrObj, logInId)
-      } // ::
-      else {
-        await this.portService.createGKDErrObj(where, userOId, gkdErrObj)
-      }
-      // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
       if (errObj.gkd) {
-        console.log(`${where} 에서 GKDErrObj 쓰는데 에러가 났어요`)
+        console.log(`${where} 에서 GKDErr 쓰는데 에러가 났어요`)
         Object.keys(errObj.gkd).forEach(key => {
           console.log(`    ${key}: ${errObj.gkd[key]}`)
         })
       } // ::
       else {
-        console.log(`${where} 에서 GKDErrObj 쓰는데 치명적인 에러가 났어요`)
+        console.log(`${where} 에서 GKDErr 쓰는데 치명적인 에러가 났어요`)
         Object.keys(errObj).forEach(key => {
           console.log(`    ${key}: ${errObj[key]}`)
         })
