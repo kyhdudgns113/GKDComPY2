@@ -4,6 +4,26 @@
   ._contents_post {
     min-height: 200px;
 
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 8px 0 4px;
+    }
+
+    h1 {
+      font-size: 22px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
     ul {
       list-style: disc;
       padding-left: 18px;
