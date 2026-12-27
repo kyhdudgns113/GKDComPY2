@@ -14,6 +14,13 @@ export type AddCommUserDataType = {
   password: string
 }
 
+export type ModifyCommunityDataType = {
+  commOId: string
+  commName: string
+  maxUsers: number
+  maxClubs: number
+}
+
 export type ModifyCommUserDataType = {
   userOId: string
   newUserId: string

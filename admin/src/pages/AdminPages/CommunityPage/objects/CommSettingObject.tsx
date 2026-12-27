@@ -40,7 +40,7 @@ export const CommSettingObject: FC<CommSettingObjectProps> = ({setter, val, clas
         <p className="_title_object_row">최대 유저</p>
         <input
           className="_input_object_row"
-          onChange={e => setter({...val, maxUsers: Number(e.target.value)})}
+          onChange={e => setter({...val, maxUsers: Math.trunc(Number(e.target.value) || 0)})}
           type="number"
           value={maxUsers} // ::
         />
@@ -51,7 +51,7 @@ export const CommSettingObject: FC<CommSettingObjectProps> = ({setter, val, clas
         <p className="_title_object_row">최대 클럽</p>
         <input
           className="_input_object_row"
-          onChange={e => setter({...val, maxClubs: Number(e.target.value)})}
+          onChange={e => setter({...val, maxClubs: Math.trunc(Number(e.target.value) || 0)})}
           type="number"
           value={maxClubs} // ::
         />

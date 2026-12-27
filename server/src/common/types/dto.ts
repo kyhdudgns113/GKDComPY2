@@ -125,6 +125,13 @@ export type UpdateMemberInfoDTO = {
   position: number
 }
 
+export type UpdateCommunityDTO = {
+  commOId: string
+  commName: string
+  maxUsers: number
+  maxClubs: number
+}
+
 export type UpdateUserDTO = {
   userOId: string
   newUserId?: string

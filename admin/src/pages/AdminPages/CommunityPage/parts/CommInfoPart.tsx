@@ -43,7 +43,7 @@ export const CommInfoPart: FC<CommInfoPartProps> = ({className, style, ...props}
       </div>
 
       {/* 5. 버튼행: 저장, 취소 */}
-      <InfoButtonRowObject />
+      <InfoButtonRowObject setter={setCommSetting} val={commSetting} />
     </div>
   )
 }
