@@ -12,12 +12,14 @@ import * as P from './ports'
     P.AdminPortsModule,
     P.ClientPortsModule,
     P.JwtPortModule,
+    P.LoggerPortModule,
     P.SocketPortModule
   ],
   controllers: [],
   providers: [
     P.AdminAuthPortService, // ::
     P.AdminCommPortService,
+    P.AdminLogPortService,
     P.ClientAuthPortService,
     P.ClientChatPortService,
     P.ClientClubPortService,
@@ -26,11 +28,13 @@ import * as P from './ports'
     P.ClientMemberPortService,
     P.ClientRecordPortService,
     P.JwtPortService,
+    P.LoggerPortService,
     P.SocketPortService
   ],
   exports: [
     P.AdminAuthPortService, // ::
     P.AdminCommPortService,
+    P.AdminLogPortService,
     P.ClientAuthPortService,
     P.ClientChatPortService,
     P.ClientClubPortService,
@@ -39,6 +43,7 @@ import * as P from './ports'
     P.ClientMemberPortService,
     P.ClientRecordPortService,
     P.JwtPortService,
+    P.LoggerPortService,
     P.SocketPortService
   ]
 })

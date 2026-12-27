@@ -1,0 +1,111 @@
+.Template {
+  .Body {
+    .Log_Page {
+      .LogTable_Part {
+        background-color: #ffffff;
+        border-color: #000000;
+        border-radius: 10px;
+        border-width: 2px;
+        color: #000000;
+
+        height: 600px;
+        overflow: auto;
+
+        width: 100%;
+
+        table {
+          border-collapse: collapse;
+          width: 100%;
+        }
+
+        thead {
+          tr {
+            background-color: #f7f7f7;
+            border-bottom: 2px solid #000000;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+          }
+        }
+
+        td {
+          border-bottom: 1px solid #e0e0e0;
+          font-size: 14px;
+          font-weight: 600;
+          padding: 6px 8px;
+        }
+
+        ._date {
+          text-align: center;
+          width: 90px;
+        }
+        ._time {
+          text-align: center;
+          width: 100px;
+        }
+        ._user {
+          text-align: center;
+          width: 100px;
+        }
+        ._where {
+          word-break: break-all;
+          width: 260px;
+        }
+        ._msg {
+          word-break: break-all;
+          width: auto;
+        }
+        ._state,
+        ._gkd {
+          position: relative;
+          text-align: center;
+          width: 48px;
+        }
+        ._empty {
+          font-weight: 600;
+          padding: 24px 8px;
+          text-align: center;
+        }
+
+        tbody {
+          tr:hover {
+            background-color: #f7f7f7;
+          }
+        }
+
+        .ShowKeyValue_Group {
+          background-color: #ffffff;
+          border: 2px solid #000000;
+          border-radius: 10px;
+
+          display: none;
+          min-height: 80px;
+          padding: 8px;
+
+          position: absolute;
+          right: 0;
+          text-align: left;
+          top: 100%;
+          width: 280px;
+          z-index: 10;
+
+          p {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 2px 0;
+          }
+          ._empty {
+            color: #888888;
+            padding: 0;
+            text-align: left;
+          }
+        }
+
+        ._state:hover .ShowKeyValue_Group,
+        ._gkd:hover .ShowKeyValue_Group {
+          display: block;
+        }
+      }
+    }
+  }
+}

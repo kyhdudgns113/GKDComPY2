@@ -1,13 +1,17 @@
 import {AdminCommPortService} from '@modules/database'
 import {Injectable} from '@nestjs/common'
 import {JwtPayloadType} from '@type'
+import {LoggerService} from '@modules/logger'
 
 import * as HTTP from '@httpDataType'
 import * as U from '@util'
 
 @Injectable()
 export class AdminCommunityService {
-  constructor(private readonly portService: AdminCommPortService) {}
+  constructor(
+    private readonly portService: AdminCommPortService,
+    private readonly loggerService: LoggerService
+  ) {}
 
   // POST AREA:
 
@@ -16,8 +20,9 @@ export class AdminCommunityService {
       const {commArr} = await this.portService.addCommunity(jwtPayload, data)
       return {ok: true, body: {commArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/addCommunity', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -27,8 +32,9 @@ export class AdminCommunityService {
       const {clubArr} = await this.portService.addCommClub(jwtPayload, data)
       return {ok: true, body: {clubArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/addCommClub', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -38,8 +44,9 @@ export class AdminCommunityService {
       const {community} = await this.portService.addCommUser(jwtPayload, data)
       return {ok: true, body: {community}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/addCommUser', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -51,8 +58,9 @@ export class AdminCommunityService {
       const {user} = await this.portService.modifyCommUser(jwtPayload, data)
       return {ok: true, body: {user}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/modifyCommUser', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -64,8 +72,9 @@ export class AdminCommunityService {
       const {commArr} = await this.portService.loadCommArr(jwtPayload)
       return {ok: true, body: {commArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/loadCommArr', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -75,8 +84,9 @@ export class AdminCommunityService {
       const {clubArr} = await this.portService.loadCommClubArr(jwtPayload, commOId)
       return {ok: true, body: {clubArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/loadCommClubArr', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -86,8 +96,9 @@ export class AdminCommunityService {
       const {userArr} = await this.portService.loadCommUserArr(jwtPayload, commOId)
       return {ok: true, body: {userArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/loadCommUserArr', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -99,8 +110,9 @@ export class AdminCommunityService {
       const {userArr} = await this.portService.deleteCommUser(jwtPayload, userOId)
       return {ok: true, body: {userArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/community/deleteCommUser', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }

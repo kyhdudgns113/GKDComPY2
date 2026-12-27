@@ -1,13 +1,17 @@
 import {Injectable} from '@nestjs/common'
 import {JwtPayloadType} from '@type'
 import {ClientCommPortService} from '@modules/database'
+import {LoggerService} from '@modules/logger'
 
 import * as HTTP from '@httpDataType'
 import * as U from '@util'
 
 @Injectable()
 export class ClientCommService {
-  constructor(private readonly portService: ClientCommPortService) {}
+  constructor(
+    private readonly loggerService: LoggerService,
+    private readonly portService: ClientCommPortService
+  ) {}
 
   // POST AREA:
 
@@ -16,8 +20,9 @@ export class ClientCommService {
       const {clubArr} = await this.portService.addCommClub(jwtPayload, data)
       return {ok: true, body: {clubArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/community/addCommClub', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -27,8 +32,9 @@ export class ClientCommService {
       const {userArr} = await this.portService.addCommUser(jwtPayload, data)
       return {ok: true, body: {userArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/community/addCommUser', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -40,8 +46,9 @@ export class ClientCommService {
       const {clubArr} = await this.portService.modifyCommClub(jwtPayload, data)
       return {ok: true, body: {clubArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/community/modifyCommClub', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -51,8 +58,9 @@ export class ClientCommService {
       const {userArr} = await this.portService.modifyCommUser(jwtPayload, data)
       return {ok: true, body: {userArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/community/modifyCommUser', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }
@@ -64,8 +72,9 @@ export class ClientCommService {
       const {banClub, clubArr, community, commMemberArr, subClub, userArr} = await this.portService.loadUsersCommunity(jwtPayload)
       return {ok: true, body: {banClub, clubArr, community, commMemberArr, subClub, userArr}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/community/loadUsersCommunity', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }

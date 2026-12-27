@@ -1,6 +1,7 @@
 import {Injectable} from '@nestjs/common'
 import {AdminAuthPortService} from '@modules/database/ports'
 import {GKDJwtService} from '@modules/gkdJwt'
+import {LoggerService} from '@modules/logger'
 
 import * as HTTP from '@httpDataType'
 import * as T from '@type'
@@ -10,6 +11,7 @@ import * as U from '@util'
 export class AdminAuthService {
   constructor(
     private readonly jwtService: GKDJwtService,
+    private readonly loggerService: LoggerService,
     private readonly portService: AdminAuthPortService
   ) {}
 
@@ -39,8 +41,9 @@ export class AdminAuthService {
 
       return {ok: true, body: {user}, gkdErrMsg: '', statusCode: 200, jwtFromServer}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/auth/signIn', '', errObj, data.userId)
       return U.getFailResponse(errObj)
     }
   }
@@ -51,8 +54,9 @@ export class AdminAuthService {
 
       return {ok: true, body: {}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/admin/auth/signUp', '', errObj, data.userId)
       return U.getFailResponse(errObj)
     }
   }
@@ -69,8 +73,9 @@ export class AdminAuthService {
       const {user} = await this.portService.refreshToken(jwtPayload)
       return {ok: true, body: {user}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      // await this.loggerService.createErrLog(errObj?.where || '/admin/auth/refreshToken', jwtPayload.userOId, errObj)
       return U.getFailResponse(errObj)
     }
   }

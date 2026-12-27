@@ -2,6 +2,7 @@ import {Injectable} from '@nestjs/common'
 import {JwtPayloadType} from '@type'
 import {ClientAuthPortService} from '@modules/database'
 import {GKDJwtService} from '@modules/gkdJwt'
+import {LoggerService} from '@modules/logger'
 
 import * as HTTP from '@httpDataType'
 import * as T from '@type'
@@ -11,6 +12,7 @@ import * as U from '@util'
 export class ClientAuthService {
   constructor(
     private readonly jwtService: GKDJwtService,
+    private readonly loggerService: LoggerService,
     private readonly portService: ClientAuthPortService
   ) {}
 
@@ -22,7 +24,7 @@ export class ClientAuthService {
       // 2. 빈 user 가 오는 경우는 없다
       if (!user) {
         throw {
-          gkd: {user: `왜 user 가 비어있지?`},
+          gkd: {user: `왜 user 가 비어있지?`, userId: data.userId},
           gkdErrCode: 'CLIENT_SIGNIN_EMPTY_USER',
           gkdErrMsg: `왜 user 가 비어있지?`,
           gkdStatus: {userId: data.userId},
@@ -38,13 +40,14 @@ export class ClientAuthService {
 
       return {ok: true, body: {user}, gkdErrMsg: '', statusCode: 200, jwtFromServer}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
+      await this.loggerService.createErrLog(errObj?.where || '/client/auth/signIn', '', errObj, data.userId)
       return U.getFailResponse(errObj)
     }
   }
 
-  async refreshToken(jwtPayload: T.JwtPayloadType) {
+  async refreshToken(jwtPayload: JwtPayloadType) {
     /**
      * 이 함수는 토큰 재발급 안해도 된다.
      * - guard 가 알아서 재발급 해줌.
@@ -54,7 +57,7 @@ export class ClientAuthService {
       const {user} = await this.portService.refreshToken(jwtPayload)
       return {ok: true, body: {user}, gkdErrMsg: '', statusCode: 200}
       // ::
-    } catch (errObj) {
+    } catch (errObj: any) {
       // ::
       return U.getFailResponse(errObj)
     }

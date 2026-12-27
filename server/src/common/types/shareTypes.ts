@@ -130,6 +130,22 @@ export type RowMemberType = {
   weekOId: string
 }
 
+export type LogType = {
+  date: Date
+  dateValue: number
+  errObj: any
+  gkd: any
+  gkdErrCode: string
+  gkdErrMsg: string
+  gkdLog: string
+  gkdStatus: any
+  logOId: string
+  statusCode: number
+  userId: string
+  userOId: string
+  where: string
+}
+
 export type UserType = {
   commAuth: number
   commOId: string
