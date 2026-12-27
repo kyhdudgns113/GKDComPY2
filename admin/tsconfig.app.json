@@ -24,32 +24,33 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
 
-    "baseUrl": ".",
     "paths": {
-      "@component": ["src/base/components"],
-      "@context": ["src/manager/contexts"],
-      "@fetch": ["src/base/fetch"],
+      "*": ["./*"],
 
-      "@httpType": ["src/base/types/httpTypes"],
-      "@nullValue": ["src/base/values/nullValues"],
-      "@page": ["src/pages"],
-      "@prop": ["src/base/types/props"],
+      "@component": ["./src/base/components"],
+      "@context": ["./src/manager/contexts"],
+      "@fetch": ["./src/base/fetch"],
 
-      "@secret": ["src/base/secret"],
-      "@shareType": ["src/base/types/shareTypes"],
-      "@shareValue": ["src/base/values/shareValues"],
-      "@socketType": ["src/base/types/socketTypes"],
+      "@httpType": ["./src/base/types/httpTypes"],
+      "@nullValue": ["./src/base/values/nullValues"],
+      "@page": ["./src/pages"],
+      "@prop": ["./src/base/types/props"],
 
-      "@store": ["src/manager/stores"],
-      "@style": ["src/base/styles"],
+      "@secret": ["./src/base/secret"],
+      "@shareType": ["./src/base/types/shareTypes"],
+      "@shareValue": ["./src/base/values/shareValues"],
+      "@socketType": ["./src/base/types/socketTypes"],
 
-      "@type": ["src/base/types/types"],
-      "@util": ["src/base/utils"],
-      "@value": ["src/base/values/values"],
+      "@store": ["./src/manager/stores"],
+      "@style": ["./src/base/styles"],
+
+      "@type": ["./src/base/types/types"],
+      "@util": ["./src/base/utils"],
+      "@value": ["./src/base/values/values"],
 
       //
-      "@contexts/*": ["src/manager/contexts/*"],
-      "@styles/*": ["src/base/styles/*"]
+      "@contexts/*": ["./src/manager/contexts/*"],
+      "@styles/*": ["./src/base/styles/*"]
     }
   },
   "include": ["src"]
