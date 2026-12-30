@@ -269,6 +269,9 @@ export class WeekRecordDBService {
       const paramReadWeekRows = [clubOId]
       const [rows] = await connection.execute(queryReadWeekRows, paramReadWeekRows)
       const resultArray = rows as RowDataPacket[]
+      if (resultArray.length === 0) {
+        return {weekRowArr: []}
+      }
 
       const weekRowArr: T.WeekRowType[] = resultArray.map(row => ({
         weekOId: row.weekOId,
@@ -298,6 +301,10 @@ export class WeekRecordDBService {
       const paramReadDateInfos = [weekOId]
       const [rows] = await connection.execute(queryReadDateInfos, paramReadDateInfos)
       const resultArray = rows as RowDataPacket[]
+
+      if (resultArray.length === 0) {
+        return {dateInfoArr: []}
+      }
 
       const dateInfoArr: T.RecordDateInfo[] = resultArray.map(row => ({
         weekOId: row.weekOId,
@@ -334,6 +341,10 @@ export class WeekRecordDBService {
       const paramReadRowMembers = [weekOId]
       const [rows] = await connection.execute(queryReadRowMembers, paramReadRowMembers)
       const resultArray = rows as RowDataPacket[]
+
+      if (resultArray.length === 0) {
+        return {rowMemberArr: []}
+      }
 
       const rowMemberArr: T.RowMemberType[] = resultArray.map(row => ({
         weekOId: row.weekOId,
