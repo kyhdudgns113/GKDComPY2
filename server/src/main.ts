@@ -40,7 +40,7 @@ async function bootstrap() {
         console.log(`    [GKDComPY] 포트: ${serverPort}`)
       })
     // ::
-  } catch (errObj) {
+  } catch (errObj: any) {
     // ::
     console.log(`\n\n[main.ts] 에러 발생: ${errObj}`)
 
